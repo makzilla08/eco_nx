@@ -771,8 +771,6 @@ function sortItems(items,sort){
   const yr=s=>{const m=s.title.match(/\((\d{4})\)/);return m?+m[1]:0;};
   if(sort==='new')items.sort((a,b)=>yr(b)-yr(a));
   else if(sort==='old')items.sort((a,b)=>yr(a)-yr(b));
-  else if(sort==='az')items.sort((a,b)=>a.title.localeCompare(b.title,'th'));
-  else if(sort==='za')items.sort((a,b)=>b.title.localeCompare(a.title,'th'));
   return items;
 }
 function fmtT(s){s=+s;return Math.floor(s/60)+':'+String(s%60).padStart(2,'0')}
@@ -900,7 +898,7 @@ function renderMRows(){
     });
     document.getElementById('m14q').value=MV.k14q;
   }
-  mkRow('msort',[['new','ล่าสุดก่อน'],['old','ปีเก่าไปใหม่'],['az','ชื่อ A–Z'],['za','ชื่อ Z–A']],MV.sort,v=>setM('sort',v),null);
+  mkRow('msort',[['new','ล่าสุดก่อน'],['old','ปีเก่าไปใหม่']],MV.sort,v=>setM('sort',v),null);
 }
 function setMSrc(v){MV.src=v;MV.page=1;MV.k14cat='';MV.k14q='';MV.sort='new';renderMRows();movieBrowse();}
 function m14Search(q){const el=document.getElementById('m14q');MV.k14q=(typeof q==='string')?q.trim():(el?el.value.trim():'');if(el)el.value=MV.k14q;MV.page=1;movieBrowse();}
