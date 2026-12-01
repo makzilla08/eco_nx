@@ -87,7 +87,6 @@ h3{margin:18px 0 4px}footer{font-size:12px;margin:24px 0;text-align:center;color
 <button data-s="hit-finished" onclick="setH('cat','hit-finished',this)">✅ จบแล้ว</button>
 </div>
 <div class="frow"><span class="flabel">ประเภท:</span><span id="hgenres"></span></div>
-<div class="frow"><span class="flabel">ตัวอักษร:</span><span id="hletters"></span></div>
 <div class="bgrid" id="sitebrowse"></div>
 <div class="pager" id="pg-hit" style="display:none"></div>
 </div>
@@ -99,7 +98,6 @@ h3{margin:18px 0 4px}footer{font-size:12px;margin:24px 0;text-align:center;color
 <div class="frow"><span class="flabel">ประเทศ:</span><span id="mcountry"></span></div>
 <div class="frow"><span class="flabel">ปี:</span><span id="myears"></span></div>
 <div class="frow"><span class="flabel">เสียง:</span><span id="mtype"></span></div>
-<div class="frow"><span class="flabel">ตัวอักษร:</span><span id="mletters"></span></div>
 </div>
 <div id="m_k14" style="display:none">
 <div class="frow"><span class="flabel">หมวดหมู่:</span><span id="m14cat"></span></div>
@@ -117,13 +115,11 @@ h3{margin:18px 0 4px}footer{font-size:12px;margin:24px 0;text-align:center;color
 <div class="frow"><span class="flabel">ประเทศ:</span><span id="scountry"></span></div>
 <div class="frow"><span class="flabel">ปี:</span><span id="syears"></span></div>
 <div class="frow"><span class="flabel">เสียง:</span><span id="stype"></span></div>
-<div class="frow"><span class="flabel">ตัวอักษร:</span><span id="sletters"></span></div>
 </div>
 <div id="s_sd">
 <div class="frow"><span class="flabel">ประเทศ:</span><span id="sdcats"></span></div>
 <div class="frow"><span class="flabel">เสียง:</span><span id="sdvoice"></span></div>
 <div class="frow"><span class="flabel">ปี:</span><span id="sdyears"></span></div>
-<div class="frow"><span class="flabel">ตัวอักษร:</span><span id="sdletters"></span></div>
 </div>
 <div id="s_sdet">
 <div class="frow"><span class="flabel">หมวด:</span><span id="sdetcats"></span></div>
@@ -814,8 +810,6 @@ async function siteSearch(q){
   }catch(e){g.innerHTML='<p class="note">ค้นหาล้มเหลว: '+e.message.slice(0,80)+'</p>';}
 }
 const YEARS=[];for(let y=2026;y>=2010;y--)YEARS.push(String(y));
-const LETTERS='ABCDEFGHIJKLMNOPQRSTUVWXYZ'.split('');
-const TH_LETTERS='กขฃคฅฆงจฉชซฌญฎฏฐฑฒณดตถทธนบปผฝพฟภมยรลวศษสหฬอฮ'.split('');
 const HIT_G=['action','adventure','comedy','demons','drama','ecchi','fantasy','harem','historical','isekai','martial-arts','mecha','music','mystery','psychological','romance','school','sci-fi','seinen','shoujo','shounen','slice-of-life','sports','super-power','supernatural'];
 const HIT_CAT={'hit-latest':'https://hit-anime.com/','hit-sub':'https://hit-anime.com/category/subthai/','hit-dub':'https://hit-anime.com/category/anime-thai/','hit-china':'https://hit-anime.com/category/anime-chinese-korea/','hit-movie':'https://hit-anime.com/category/themovie/','hit-onair':'https://hit-anime.com/air/onair/','hit-finished':'https://hit-anime.com/air/finished/'};
 const MOV_G=['action','comedy','drama','horror','romance','documentary','war','thai'];
@@ -841,9 +835,9 @@ const SDET_CATS=[
   {href:'/category/ซีรี่ย์เกาหลี/',title:'เกาหลี'},
   {href:'/category/ซีรี่ย์ไทย/',title:'ไทย'}
 ];
-let HH={cat:'hit-latest',genre:'',letter:'',page:1};
-let MV={src:'037',genre:'',country:'',year:'',type:'',letter:'',k14cat:'',k14q:'',sort:'new',page:1};
-let SR={src:'o37',genre:'',country:'',year:'',type:'',letter:'',sdcat:'latest',sdyear:'',sdletter:'',sdetcat:'/',page:1};
+let HH={cat:'hit-latest',genre:'',page:1};
+let MV={src:'037',genre:'',country:'',year:'',type:'',k14cat:'',k14q:'',sort:'new',page:1};
+let SR={src:'o37',genre:'',country:'',year:'',type:'',sdcat:'latest',sdyear:'',sdetcat:'/',page:1};
 const PER=25;
 function drawPager(id,cur,total,fn){
   const el=document.getElementById(id);
@@ -862,19 +856,10 @@ function mkRow(el,items,cur,fn,allLabel){
   if(allLabel!==null)mk('','ทั้งหมด');
   items.forEach(v=>mk(v));
 }
-function mkLetters(el,cur,fn){
-  const box=document.getElementById(el);box.innerHTML='';
-  const mk=(v)=>{const b=document.createElement('button');b.textContent=v;
-    if(cur===v)b.classList.add('on');b.onclick=()=>fn(cur===v?'':v);box.appendChild(b);};
-  const all=document.createElement('button');all.textContent='ทั้งหมด';
-  if(!cur)all.classList.add('on');all.onclick=()=>fn('');box.appendChild(all);
-  LETTERS.concat(TH_LETTERS).forEach(mk);
-}
 function setH(k,v){HH[k]=v;HH.page=1;renderHRows();hitBrowse();}
 function renderHRows(){
-  document.querySelectorAll('#sitetabs button').forEach(b=>b.classList.toggle('on',b.dataset.s===HH.cat&&!HH.genre&&!HH.letter));
+  document.querySelectorAll('#sitetabs button').forEach(b=>b.classList.toggle('on',b.dataset.s===HH.cat&&!HH.genre));
   mkRow('hgenres',HIT_G,HH.genre,v=>setH('genre',v),null);
-  mkLetters('hletters',HH.letter,v=>setH('letter',v));
 }
 async function hitBrowse(page){
   const pg=page||1;
@@ -882,8 +867,7 @@ async function hitBrowse(page){
   if(pg===1)g.innerHTML='<p class="note">⏳ กำลังโหลด...</p>';
   try{
     let url;
-    if(HH.letter)url='/api/sites?custom='+encodeURIComponent('https://hit-anime.com/?s='+HH.letter)+'&parser=hit&page='+pg;
-    else if(HH.genre)url='/api/sites?custom='+encodeURIComponent('https://hit-anime.com/genres/'+HH.genre+'/')+'&parser=hit&page='+pg;
+    if(HH.genre)url='/api/sites?custom='+encodeURIComponent('https://hit-anime.com/genres/'+HH.genre+'/')+'&parser=hit&page='+pg;
     else url='/api/sites?source='+HH.cat+'&page='+pg;
     const j=await getJSON(url);
     g.innerHTML='';
@@ -908,7 +892,6 @@ function renderMRows(){
     mkRow('mcountry',MOV_C,MV.country,v=>setM('country',v),null);
     mkRow('myears',YEARS,MV.year,v=>setM('year',v),null);
     mkRow('mtype',MOV_T,MV.type,v=>setM('type',v),null);
-    mkLetters('mletters',MV.letter,v=>setM('letter',v));
   }else{
     mkRow('m14cat',[['','ทั้งหมด']].concat(K14_CATS.map(c=>[c.href,c.title])),MV.k14cat,v=>setM('k14cat',v[0]),null);
     document.querySelectorAll('#m14cat button').forEach((b,i)=>{
@@ -940,19 +923,17 @@ async function movieBrowse(page){
       const tm=html.match(/ทั้งหมด\s*([\d,]+)\s*เรื่อง/);
       total=tm?Math.ceil(tm[1].replace(/,/g,'')/PER):(items.length?Math.max(1,Math.ceil(items.length/PER)):1);
     }else{
-      let url='/api/movies?limit=25&page='+(MV.letter?1:pg);
+      let url='/api/movies?limit=25&page='+pg;
       if(MV.genre)url+='&genre='+MV.genre;
       if(MV.country)url+='&country='+encodeURIComponent(MV.country);
       if(MV.year)url+='&year='+MV.year;
       if(MV.type)url+='&type='+encodeURIComponent(MV.type);
-      if(MV.letter)url+='&letter='+encodeURIComponent(MV.letter);
       const j=await getJSON(url);
       items=j.items||[];total=Math.max(1,Math.ceil((j.total||items.length)/PER));
     }
     items=sortItems(items,MV.sort);
     g.innerHTML='';
     MV.page=pg;MV.total=total;
-    if(MV.src==='037'&&MV.letter)items=items.slice((pg-1)*PER,pg*PER);
     items.forEach(m=>{
       const d=document.createElement('div');d.className='bcard';
       d.innerHTML='<img loading="lazy" src="'+m.cover+'"><div class="t">'+m.title+'</div><div class="s">'+(m.badge||'')+'</div>';
@@ -974,7 +955,6 @@ function renderSRows(){
     mkRow('scountry',MOV_C,SR.country,v=>setS('country',v),null);
     mkRow('syears',YEARS,SR.year,v=>setS('year',v),null);
     mkRow('stype',MOV_T,SR.type,v=>setS('type',v),null);
-    mkLetters('sletters',SR.letter,v=>setS('letter',v));
   }else if(SR.src==='sdet'){
     mkRow('sdetcats',SDET_CATS.map(c=>c.href),SR.sdetcat||'/',v=>setS('sdetcat',v),null);
     document.querySelectorAll('#sdetcats button').forEach((b,i)=>{b.textContent=SDET_CATS[i].title;});
@@ -982,7 +962,6 @@ function renderSRows(){
     mkRow('sdcats',['latest','thai-dubbed','sub-thai','korean-series','chinese-series'],SR.sdcat,v=>setS('sdcat',v),null);
     document.querySelectorAll('#sdcats button').forEach((b,i)=>{b.textContent=[['ทั้งหมด'],['🔊 พากย์ไทย'],['💬 ซับไทย'],['🇰🇷 เกาหลี'],['🐉 จีน']][i][0];});
     mkRow('sdyears',YEARS.slice(0,11),SR.sdyear,v=>setS('sdyear',v),null);
-    mkLetters('sdletters',SR.sdletter,v=>setS('sdletter',v));
   }
 }
 /* ===== 🎬 14kmovies helper — ขุด m3u8 จากหนังในหนัง ===== */
@@ -1035,18 +1014,15 @@ async function seriesBrowse(page){
   try{
     let url;
     if(SR.src==='o37'){
-      url='/api/movies?kind=series&limit=25&page='+((SR.src==='o37'&&SR.letter)?1:pg);
+      url='/api/movies?kind=series&limit=25&page='+pg;
       if(SR.genre)url+='&genre='+SR.genre;
       if(SR.country)url+='&country='+encodeURIComponent(SR.country);
       if(SR.year)url+='&year='+SR.year;
       if(SR.type)url+='&type='+encodeURIComponent(SR.type);
-      if(SR.letter)url+='&letter='+encodeURIComponent(SR.letter);
     }else if(SR.src==='myseries'){
       const catMap={'latest':'series','thai-dubbed':'category/thai-dubbed','sub-thai':'category/sub-thai','korean-series':'category/korean-series','chinese-series':'category/chinese-series'};
       const cat=catMap[SR.sdcat]||'series';
-      if(SR.sdletter){
-        url='/api/sites?custom='+encodeURIComponent('https://myseriesz.com/series?s='+SR.sdletter)+'&parser=myseries';
-      }else if(SR.sdyear){
+      if(SR.sdyear){
         url='/api/sites?custom='+encodeURIComponent('https://myseriesz.com/'+SR.sdyear+'/')+'&parser=myseries';
       }else{
         let base='https://myseriesz.com/'+cat;
@@ -1062,7 +1038,6 @@ async function seriesBrowse(page){
     SR.page=pg;
     if(SR.src==='o37'){
       SR.total=Math.max(1,Math.ceil((j.total||items.length)/PER));
-      if(SR.letter)items=items.slice((pg-1)*PER,pg*PER);
     }else{
       SR.total=Math.max(1,j.totalPages||1);
     }
