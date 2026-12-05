@@ -275,16 +275,23 @@ function buildQSel(h,levels,cur){
   sel.onchange=()=>{h.currentLevel=+sel.value;};
 }
 function proxied(src,ref){return HLS_PROXY+'?url='+encodeURIComponent(src)+(ref?('&ref='+encodeURIComponent(ref)):'');}
+function isHlsUrl(u){return /(\.m3u8|m3u8[?#]|m3u8$)/i.test(u||'');}
+function showVideo(){
+  const f=document.getElementById('yt');
+  f.style.setProperty('display','none','important');
+  if(f.getAttribute('src'))f.removeAttribute('src');
+  const v=document.getElementById('v');v.style.setProperty('display','block','important');return v;
+}
 function play(src,ref,onFail,forceProxy,opts){
   opts=opts||{};
-  document.getElementById('yt').style.display='none';const v=document.getElementById('v');v.style.display='block';
+  const v=showVideo();
   if(window._hls){try{window._hls.destroy()}catch(e){}window._hls=null}
   v.pause();v.removeAttribute('src');v.load();
   document.getElementById('qsel').innerHTML='';
   let failed=false;const fail=()=>{if(failed)return;failed=true;onFail&&onFail();};
   const tryPlay=()=>v.play().catch(()=>{});
   const start=forceProxy?proxied(src,ref):src;
-  if(src.includes('.m3u8')&&window.Hls&&Hls.isSupported()){const h=new Hls({
+  if(isHlsUrl(src)&&window.Hls&&Hls.isSupported()){const h=new Hls({
     manifestLoadPolicy:{default:{maxTimeToFirstByteMs:20000,maxLoadTimeMs:60000,timeoutRetry:{maxNumRetry:2,retryDelayMs:1000,maxRetryDelayMs:8000},errorRetry:{maxNumRetry:2,retryDelayMs:1000,maxRetryDelayMs:8000}}},
     playlistLoadPolicy:{default:{maxTimeToFirstByteMs:20000,maxLoadTimeMs:60000,timeoutRetry:{maxNumRetry:3,retryDelayMs:1000,maxRetryDelayMs:8000},errorRetry:{maxNumRetry:3,retryDelayMs:1000,maxRetryDelayMs:8000}}},
     fragLoadPolicy:{default:{maxTimeToFirstByteMs:30000,maxLoadTimeMs:120000,timeoutRetry:{maxNumRetry:3,retryDelayMs:2000,maxRetryDelayMs:8000},errorRetry:{maxNumRetry:3,retryDelayMs:2000,maxRetryDelayMs:8000}}},
@@ -330,20 +337,29 @@ function play(src,ref,onFail,forceProxy,opts){
     setMode(forceProxy?'▶ ผ่าน worker (ฟรี bandwidth)':'▶ ตรง (ไม่เปลืองโควต้า)');
     h.loadSource(start);
     h.attachMedia(v);tryPlay();}
-  else if(src.includes('.m3u8')){
+  else if(isHlsUrl(src)){
     v._viaProxy=!!forceProxy;setMode(forceProxy?'▶ ผ่าน worker (ฟรี bandwidth)':'▶ ตรง (ไม่เปลืองโควต้า)');
     v.onerror=()=>{if(!v._viaProxy){v._viaProxy=true;setMode('▶ ผ่าน worker (ฟรี bandwidth)');v.src=proxied(src,ref);v.play().catch(()=>{});}else fail();};
     v.src=start;v.play().catch(()=>{});}
   else{document.getElementById('qrow').style.display='none';v.src=src;v.play().catch(()=>{});}
 }
-function playYT(id){document.getElementById('v').style.display='none';const f=document.getElementById('yt');f.style.display='block';f.src='https://www.youtube.com/embed/'+id+'?autoplay=1&rel=0';}
+function playYT(id){
+  const v=document.getElementById('v');v.style.setProperty('display','none','important');
+  v.pause();try{v.removeAttribute('src');v.load();}catch(e){}
+  if(window._hls){try{window._hls.destroy();}catch(e){}window._hls=null;}
+  const f=document.getElementById('yt');f.style.setProperty('display','block','important');
+  f.src='https://www.youtube.com/embed/'+id+'?autoplay=1&rel=0';
+}
 function ytId(url){const m=url.match(/[?&]v=([\w-]{6,})/)||url.match(/youtu\.be\/([\w-]{6,})/)||url.match(/\/embed\/([\w-]{6,})/);return m?m[1]:null;}
 const BAD=['googlesyndication','doubleclick','sa168','huayhit','vast','preroll'];
 function b64try(s){try{const d=atob(s);return/^https?:\/\//.test(d)?d:null;}catch(e){return null;}}
 function drivePreview(url){const m=url.match(/drive\.google\.com\/file\/d\/([\w-]+)/);return m?'https://drive.google.com/file/d/'+m[1]+'/preview':null;}
 function playEmbed(url){
-  document.getElementById('v').style.display='none';const f=document.getElementById('yt');
-  f.style.display='block';f.src=url;
+  const v=document.getElementById('v');v.style.setProperty('display','none','important');
+  v.pause();try{v.removeAttribute('src');v.load();}catch(e){}
+  if(window._hls){try{window._hls.destroy();}catch(e){}window._hls=null;}
+  const f=document.getElementById('yt');
+  f.style.setProperty('display','block','important');f.src=url;
 }
 async function scanDrive(html){
   // qplay-style: submitPlayer('base64',...) หรือ base64 ของ gdrive ตรงๆ
@@ -557,12 +573,46 @@ function isSeriesUrl(url){
     return false;
   }catch(e){return false;}
 }
+async function resolveMySeries(pageUrl){
+  const html=await pGet(pageUrl);
+  let srcs=[];
+  try{
+    const m=html.match(/window\.MOVIE_SOURCES\s*=\s*(\[[\s\S]*?\]);/);
+    if(m)srcs=JSON.parse(m[1]);
+  }catch(e){}
+  if(!Array.isArray(srcs)||!srcs.length){
+    try{
+      const m=html.match(/window\.SERIES_DATA\s*=\s*(\[[\s\S]*?\]);/);
+      if(m){
+        const eps=JSON.parse(m[1]).flatMap(s=>s.episodes||[]);
+        const cur=eps.find(e=>e.url===pageUrl||pageUrl.indexOf(e.url)===0);
+        if(cur&&Array.isArray(cur.sources))srcs=cur.sources;
+      }
+    }catch(e){}
+  }
+  for(const s of srcs){
+    let u=s&&s.url?s.url:'';
+    if(u&&!/^https?:/i.test(u)){try{u=atob(u);}catch(e){continue;}}
+    if(!/^https?:\/\//i.test(u))continue;
+    try{
+      const ph=await pGet(u,pageUrl);
+      const m=ph.match(/videoSrc\s*=\s*['"]([^'"]+)['"]/i);
+      if(m&&m[1])return{src:m[1],ref:new URL(u).origin+'/'};
+    }catch(e){}
+  }
+  const first=srcs[0]&&srcs[0].url?srcs[0].url:'';
+  let fu=first;
+  if(fu&&!/^https?:/i.test(fu)){try{fu=atob(fu);}catch(e){}}
+  if(/play-torbo/i.test(fu))return{embed:fu};
+  throw new Error('no-myseries');
+}
 async function resolveUrl(pageUrl){
   if(/\.(m3u8|mp4)(\?|$)/.test(pageUrl))return{src:pageUrl};
   const gdMatch=pageUrl.match(/drive\.google\.com\/file\/d\/([\w-]+)/);
   if(gdMatch)return{embed:'https://drive.google.com/file/d/'+gdMatch[1]+'/preview'};
   if(/youtube|youtu\.be/.test(pageUrl)){const id=ytId(pageUrl);if(id)return{yt:id};}
   if(/hit-anime\.com\/video\//.test(pageUrl)){try{return await resolveHitVideo(pageUrl);}catch(e){if(e.message!=='no-hit')throw e;}}
+  if(/myseriesz\.com\/series\/[^/]+\/ep-\d+/.test(pageUrl)){try{return await resolveMySeries(pageUrl);}catch(e){if(e.message!=='no-myseries')throw e;}}
   if(/14kmovies\.com\/movie\//.test(pageUrl)){try{return await resolve14K(pageUrl);}catch(e){if(e.message!=='no-14k')throw e;}}
   if(/037hddd\.com\/watch\//.test(pageUrl)){try{return await resolveO37Watch(pageUrl);}catch(e){if(e.message!=='no-o37')throw e;}}
   if(pageUrl.includes('streamhls_ticket=1')){try{return await resolveTicket(pageUrl);}catch(e){if(e.message!=='no-ticket')throw e;}}
@@ -592,11 +642,12 @@ async function resolveUrl(pageUrl){
   const rawHtml=html.match(/<iframe[^>]*src\s*=\s*"?([^"'\s>]+)/g)||[];
   for(const m of rawHtml){const u=m.match(/src\s*=\s*"?([^"'\s>]+)/);if(u&&!frames.includes(u[1]))frames.push(u[1]);}
   for(const emb0 of frames){
-    const emb=emb0.startsWith('//')?'https:'+emb0:emb0;
+    let emb=emb0.startsWith('//')?'https:'+emb0:emb0;
+    if(!/^https?:/i.test(emb)){const d=b64try(emb);if(d)emb=d;}
     if(!emb.startsWith('http')||BAD.some(b=>emb.includes(b))||/youtube|youtu\.be/.test(emb))continue;
     try{
       const eh=await pGet(emb,pageUrl);
-      const vids=[...(eh.matchAll(/https?:\/\/[^"'\\\s]+\.m3u8[^"'\\\s]*/g))].map(m=>m[0]);
+      const vids=[...(eh.matchAll(/https?:\/\/[^"'\\\s]*m3u8[^"'\\\s]*/g))].map(m=>m[0]).filter(x=>!/\.(jpe?g|png|webp|gif|css|js)([?#]|$)/i.test(x));
       const mp4s=[...(eh.matchAll(/https?:\/\/[^"'\\\s]+\.mp4[^"'\\\s]*/g))].map(m=>m[0]).filter(x=>!BAD.some(b=>x.includes(b)));
       if(vids.length||mp4s.length)return{src:vids.concat(mp4s)[0]};
       const dd=await scanDrive(eh);if(dd)return dd;
