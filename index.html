@@ -3,27 +3,27 @@
 <title>NX — ดูซีรี่ส์ & อนิเมะฟรี</title>
 <style>
 *{box-sizing:border-box}body{font-family:system-ui;background:#0b0e14;color:#eee;max-width:1000px;margin:auto;padding:16px}
-.hero{background:linear-gradient(135deg,#12233a,#1d1030);border-radius:16px;padding:28px 22px;margin-bottom:14px}
+.hero{background:linear-gradient(135deg,#21140e,#130f10);border-radius:16px;padding:28px 22px;margin-bottom:14px}
 .hero h1{margin:0 0 6px;font-size:28px}.hero p{color:#9fb3c8;margin:0 0 14px}
-.srcs{display:flex;gap:6px;flex-wrap:wrap;margin:10px 0}.src{font-size:12px;background:#1c2940;border:1px solid #2d4266;border-radius:20px;padding:4px 12px;color:#9fc2ff}
+.srcs{display:flex;gap:6px;flex-wrap:wrap;margin:10px 0}.src{font-size:12px;background:var(--raised);border:1px solid var(--border);border-radius:20px;padding:4px 12px;color:var(--text)}
 input[type=text]{width:70%;padding:12px;border-radius:10px;border:1px solid #333;background:#161c28;color:#eee}
-button{padding:12px 18px;cursor:pointer;border-radius:10px;border:0;background:#1f6feb;color:#fff;font-weight:600}
+button{padding:12px 18px;cursor:pointer;border-radius:10px;border:0;background:var(--accent);color:var(--accent-ink);font-weight:600}
 button.ghost{background:#222}
 .row{display:flex;gap:8px;margin:12px 0;align-items:center}.note{color:#8a94a6;font-size:13px}
 .chips{display:flex;gap:8px;flex-wrap:wrap;margin:10px 0}.chips button{background:#1a2333;font-weight:400}
 .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:12px;margin:12px 0}
 .card{background:#151b28;border-radius:12px;overflow:hidden;cursor:pointer;border:1px solid #232d45}
-.card:hover{border-color:#1f6feb}.card img{width:100%;height:200px;object-fit:cover;background:#222}
+.card:hover{border-color:var(--accent)}.card img{width:100%;height:200px;object-fit:cover;background:#222}
 .card div{padding:8px;font-size:12px}.card .badge{color:#7ee2a8;font-size:11px}
 .web{margin:8px 0;font-size:14px}.web a{color:#7cf;display:block;padding:7px 0;border-bottom:1px solid #222;text-decoration:none}
-.tabs{display:flex;gap:8px;flex-wrap:wrap;margin:14px 0}.tabs button{background:#1a2333;font-weight:400}.tabs button.on{background:#1f6feb}
+.tabs{display:flex;gap:8px;flex-wrap:wrap;margin:14px 0}.tabs button{background:var(--raised);font-weight:400}.tabs button.on{background:var(--accent);color:var(--accent-ink)}
 .bgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(120px,1fr));gap:10px;margin:10px 0}
 .bcard{background:#151b28;border-radius:10px;overflow:hidden;cursor:pointer;border:1px solid #232d45}
-.bcard:hover{border-color:#1f6feb}.bcard img{width:100%;height:170px;object-fit:cover;background:#222}
+.bcard:hover{border-color:var(--accent)}.bcard img{width:100%;height:170px;object-fit:cover;background:#222}
 .bcard .t{padding:6px;font-size:11px;min-height:44px}.bcard .s{color:#ffd75e;font-size:11px;padding:0 6px 6px}
 .fbgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:10px;margin:10px 0}
 .fcard{background:#151b28;border-radius:10px;overflow:hidden;cursor:pointer;border:1px solid #232d45}
-.fcard:hover{border-color:#1f6feb}.fcard img{width:100%;height:auto;aspect-ratio:500/320;object-fit:contain;background:#0d1117}
+.fcard:hover{border-color:var(--accent)}.fcard img{width:100%;height:auto;aspect-ratio:500/320;object-fit:contain;background:#0d1117}
 .fcard .t{padding:7px 7px 2px;font-size:13px;min-height:36px;font-weight:600}
 .fcard .s{color:#ffd75e;font-size:11px;padding:0 7px 7px}
 .pager{display:flex;gap:10px;justify-content:center;align-items:center;margin:10px 0}
@@ -32,30 +32,30 @@ button.ghost{background:#222}
 .pager button:disabled{opacity:.4;cursor:default}
 video{width:100%;background:#000;margin-top:12px;border-radius:12px}
 .eps{display:flex;flex-wrap:wrap;gap:6px;margin:12px 0;max-height:300px;overflow:auto}
-.eps button{padding:8px 12px;min-width:64px;background:#222}.eps button.cur{background:#0a7}
-.eps button.dup{background:#2b2410;color:#f0c674;border:1px solid #7a5c1d}
+.eps button{padding:8px 12px;min-width:64px;background:var(--raised)}.eps button.cur{background:var(--accent);color:var(--accent-ink)}
+.eps button.dup{background:#2b1d13;color:#ffd2a8;border:1px solid #9b6036}
 .eps button.dup::after{content:' ⚠';font-size:11px;opacity:.9}
 #dupwarn{background:#2b2410;border:1px solid #7a5c1d;color:#f0c674}
-.nowbar{display:flex;align-items:center;gap:8px;background:#10251a;border:1px solid #0a7;border-radius:10px;padding:8px 12px;margin-top:8px}
+.nowbar{display:flex;align-items:center;gap:8px;background:#26170f;border:1px solid #75452d;border-radius:10px;padding:8px 12px;margin-top:8px}
 .nowbar b{flex:1}
 .frow{margin:8px 0;font-size:13px}.flabel{color:#8a94a6;margin-right:6px}
 .frow button{padding:6px 10px;font-size:12px;background:#1a2333;font-weight:400;margin:2px}
-.frow button.on{background:#1f6feb}
+.frow button.on{background:var(--accent);color:var(--accent-ink)}
 select{padding:8px;border-radius:8px;border:1px solid #333;background:#161c28;color:#eee;max-width:100%}
 .keyrow{margin-top:10px;font-size:12px;color:#8a94a6}input[type=password]{padding:8px;border-radius:8px;border:1px solid #333;background:#161c28;color:#eee;width:280px}
-.cstrip{display:none;align-items:center;gap:10px;background:#10251a;border:1px solid #0a7;border-radius:10px;padding:10px 14px;margin:10px 0;cursor:pointer;font-size:14px}
-.cstrip:hover{border-color:#1f6feb}
+.cstrip{display:none;align-items:center;gap:10px;background:#21160f;border:1px solid #805033;border-radius:10px;padding:10px 14px;margin:10px 0;cursor:pointer;font-size:14px;color:var(--text)}
+.cstrip:hover{border-color:var(--accent)}
 .cgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:12px;margin:12px 0}
 .ccard{position:relative;background:#151b28;border:1px solid #232d45;border-radius:12px;padding:12px;cursor:pointer}
-.ccard:hover{border-color:#1f6feb}
+.ccard:hover{border-color:var(--accent)}
 .ccard .ct{font-weight:600;font-size:14px;padding-right:28px}
 .ccard .ce{color:#ffd75e;font-size:12px;margin-top:2px}
 .cbar{height:6px;background:#222;border-radius:3px;margin-top:8px;overflow:hidden}
-.cbar i{display:block;height:100%;background:#1f6feb}
+.cbar i{display:block;height:100%;background:var(--accent)}
 .cx{position:absolute;top:6px;right:6px;padding:2px 8px;font-size:12px;background:#222}
 h3{margin:18px 0 4px}footer{font-size:12px;margin:24px 0;text-align:center;color:#5a6778}
 
-:root{color-scheme:dark;--canvas:#0b100e;--surface:#121a16;--raised:#1b2620;--border:#2a3930;--text:#f2f5ef;--muted:#a3b1a7;--leaf:#b8f36b;--leaf-ink:#17210f;--live:#ff6b62;--upcoming:#f3c969;--complete:#88cda2}
+:root{color-scheme:dark}
 body{max-width:none;margin:0;padding:24px;background:var(--canvas);color:var(--text);line-height:1.5}
 button,input,select{font:inherit}
 button{min-height:44px;background:var(--leaf);color:var(--leaf-ink);font-weight:650;transition:background .15s ease,border-color .15s ease}
@@ -107,7 +107,7 @@ button.ghost:hover{border-color:var(--leaf)}
 .player-card #vstatus{margin-top:10px;padding:9px 11px;background:var(--raised);border:1px solid var(--border);border-radius:10px;color:var(--text);font-size:13px}
 .player-card #qrow{flex-wrap:wrap;margin:8px 0}
 .player-card #playmode{flex:1}
-.player-card .nowbar{flex-wrap:wrap;background:#142018;border-color:#41602f}
+.player-card .nowbar{flex-wrap:wrap;background:#26170f;border-color:#75452d}
 .player-card .nowbar button{padding:9px 12px}
 .player-card .nowbar b{min-width:140px}
 .player-controls{display:flex;align-items:center;gap:8px;margin:12px 0 0}
@@ -118,9 +118,9 @@ button.ghost:hover{border-color:var(--leaf)}
 .player-card #directbox .note{overflow-wrap:anywhere}
 .note{color:var(--muted)}
 .tabs button,.chips button,.frow button,.pager button{background:var(--raised);border:1px solid var(--border);color:var(--text)}
-.tabs button.on,.chips button.on,.frow button.on{background:var(--leaf);border-color:var(--leaf);color:var(--leaf-ink)}
+.tabs button.on,.chips button.on,.frow button.on{background:var(--accent);border-color:var(--accent);color:var(--accent-ink)}
 .card,.bcard,.fcard,.ccard{background:var(--surface);border-color:var(--border);border-radius:12px;transition:border-color .15s ease,transform .15s ease}
-.card:hover,.bcard:hover,.fcard:hover,.ccard:hover{border-color:var(--leaf);transform:translateY(-1px)}
+.card:hover,.bcard:hover,.fcard:hover,.ccard:hover{border-color:var(--accent);transform:translateY(-1px)}
 .card div,.bcard .t{font-size:14px}
 .card .badge{color:var(--complete)}
 .bcard .s,.fcard .s,.ccard .ce,.pager span{color:var(--upcoming)}
@@ -128,17 +128,23 @@ button.ghost:hover{border-color:var(--leaf)}
 .fcard .s{color:var(--muted)}
 .frow button{min-height:38px}
 .frow{line-height:1.6}
-.eps button{min-height:42px}
-.eps button.cur{background:var(--leaf);color:var(--leaf-ink)}
-.eps button.dup{background:#332b18;color:var(--upcoming);border-color:#806b37}
+.eps button{min-height:46px;background:#211914;border:1px solid #49372b;color:var(--text)}
+.eps button:hover{border-color:var(--accent);background:#302015}
+.eps button.cur{background:var(--accent);border-color:#ff9b66;color:var(--accent-ink);font-weight:800}
+.eps button.dup{background:#2b1d13;color:#ffd2a8;border-color:#9b6036}
+.episode-picker{display:grid;grid-template-columns:repeat(auto-fill,minmax(82px,1fr));gap:10px;align-content:start;max-height:min(42vh,420px);overflow:auto;padding:8px;scrollbar-gutter:stable;overscroll-behavior:contain}
+.episode-picker button{min-height:58px;padding:10px 8px;border-radius:12px;font-size:15px;font-weight:700;letter-spacing:.01em}
+.episode-picker button.cur{box-shadow:0 0 0 2px #ff8a4c,0 6px 18px #ff6b3530}
+.episode-picker button.dup{background:#312014;border-color:#a86736;color:#ffd6b3}
+.episode-picker button.dup.cur{background:var(--accent);color:var(--accent-ink)}
 .eps button:disabled,.pager button:disabled{opacity:.42}
-#dupwarn{background:#332b18;border-color:#806b37;color:var(--upcoming)}
+#dupwarn{background:#301e13;border-color:#9b6036;color:#ffd2a8}
 .cbar{background:#2a3930}
 .cbar i{background:var(--leaf)}
 .cx{background:var(--raised);color:var(--text)}
 input[type=text],input[type=password],select{background:#0e1511;border-color:var(--border);color:var(--text)}
-.web a{color:#c4e6d0;border-color:var(--border)}
-footer{color:#819187}
+.web a{color:#ffb080;border-color:var(--border)}
+footer{margin:0;padding:8px 0;border-top:1px solid var(--border);color:var(--muted)}
 @media(max-width:959px){
   body{padding:12px}
   .hero{padding:18px}
@@ -186,37 +192,418 @@ footer{color:#819187}
   .pager{flex-wrap:wrap}
 }
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{scroll-behavior:auto!important;transition:none!important}}
+</style>
+<style>
+:root{--canvas:#08070a;--surface:#121014;--raised:#1b1716;--border:#382d28;--text:#fff4ec;--muted:#b8aaa1;--accent:#ff6b35;--accent-soft:#ff955c;--accent-ink:#241108;--leaf:var(--accent);--leaf-ink:var(--accent-ink);--upcoming:#ffd080;--complete:#ffb080;--live:#ff5e55;--ink:var(--text);--soft:var(--muted);--night:var(--canvas);--panel:var(--surface);--stroke:var(--border)}
+html{height:100%;scroll-behavior:smooth}
+html,body{height:100%;overflow:hidden}
+body{max-width:none;margin:0;padding:0;background:var(--canvas);color:var(--text);font-family:system-ui,-apple-system,"Segoe UI",sans-serif;line-height:1.5}
+.app-shell{height:100vh;height:100dvh;display:grid;grid-template-rows:auto minmax(0,1fr) auto;max-width:1600px;margin:0 auto;padding:0 28px}
+.site-header{position:relative;z-index:40;display:grid;grid-template-columns:auto minmax(0,1fr) minmax(250px,340px);align-items:center;gap:26px;margin:0 -28px;padding:12px 28px;background:#100d0cf2;border-bottom:1px solid var(--border);backdrop-filter:blur(16px)}
+.brand{display:flex;align-items:center;gap:9px;min-width:170px;color:var(--ink);text-decoration:none}
+.brand-mark{display:grid;place-items:center;width:42px;height:42px;border-radius:13px;background:linear-gradient(135deg,#ff9a5c,#ff542d);font-size:21px;color:#241108;box-shadow:0 0 24px #ff6b3540}
+.brand-name{font-size:24px;font-weight:800;letter-spacing:-.04em;line-height:1}
+.brand-subtitle{display:block;margin-top:3px;color:var(--soft);font-size:11px;font-weight:500;letter-spacing:.02em}
+#bigtabs{display:flex;align-items:center;justify-content:center;gap:4px;flex-wrap:nowrap;overflow-x:auto;overscroll-behavior-x:contain;margin:0;padding:0 2px;scrollbar-width:none}
+#bigtabs::-webkit-scrollbar{display:none}
+#bigtabs button{flex:0 0 auto;min-height:42px;padding:9px 13px;border:0;border-radius:9px;background:transparent;color:#c5c6cf;font-size:14px;font-weight:600;white-space:nowrap}
+#bigtabs button:hover{background:#ffffff0b;color:#fff}
+#bigtabs button.on{background:#ff6b351c;color:#fff;box-shadow:inset 0 -2px 0 var(--accent)}
+#bigtabs button[data-p=football-live]{color:#ff737c}
+.header-tools{display:flex;align-items:center;justify-content:flex-end;gap:10px;min-width:0}
+.header-search{display:flex;gap:7px;min-width:0;margin:0}
+.header-search input{width:100%;min-width:80px;padding:10px 13px;border:1px solid #303341;border-radius:11px;background:#151720;color:#fff;font-size:13px}
+.header-search button{min-height:40px;padding:8px 13px;border:1px solid #333541;border-radius:10px;background:#191b25;color:#f2effa;font-size:13px}
+.header-search button:hover{border-color:var(--accent);background:#281711}
+.utility-panel{position:relative}
+.utility-panel summary{display:grid;place-items:center;width:40px;height:40px;border:1px solid #303341;border-radius:10px;background:#151720;color:#d4d1df;cursor:pointer;list-style:none}
+.utility-panel summary::-webkit-details-marker{display:none}
+.utility-content{position:absolute;top:48px;right:0;z-index:45;width:min(430px,calc(100vw - 32px));padding:15px;border:1px solid var(--stroke);border-radius:14px;background:var(--surface);box-shadow:0 18px 48px #0009}
+.utility-content .row{margin:8px 0}
+.utility-content input[type=text]{width:100%;min-width:0}
+.utility-content .srcs{margin-bottom:0}
+.utility-content .src{cursor:pointer}
+.utility-label{margin:0 0 8px;color:#eee;font-size:14px;font-weight:700}
+.nav-heading{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0,0,0,0)}
+.workspace{display:grid;grid-template-columns:minmax(0,1fr) minmax(340px,390px);gap:26px;min-height:0;overflow:hidden;margin-top:0}
+.discovery-column{min-width:0;min-height:0;overflow-y:auto;overscroll-behavior:contain;scrollbar-color:#77503b transparent;padding:0 8px 34px 0}
+.browse-panels{min-width:0}
+#panel-home{display:block}
+.home-feature{position:relative;isolation:isolate;display:flex;align-items:center;min-height:200px;max-height:320px;aspect-ratio:16/9;margin:0 0 18px;overflow:hidden;background:linear-gradient(110deg,#1b120e,#2a170f 54%,#151014);border:1px solid #51311f;border-radius:20px}
+.home-feature-art,.home-feature-shade{position:absolute;inset:0;width:100%;height:100%}
+.home-feature-art{z-index:-2;object-fit:cover;object-position:center 38%;opacity:.78}
+.home-feature-shade{z-index:-1;background:linear-gradient(90deg,#08070af5 2%,#08070ad9 24%,#08070a88 50%,#08070a20 76%),linear-gradient(0deg,#08070a 0%,transparent 34%)}
+.home-feature-copy{width:min(650px,70%);padding:36px 7vw}
+.home-feature-kicker{display:flex;align-items:center;gap:9px;margin-bottom:8px;color:#ffd8c3;font-size:12px;font-weight:800;letter-spacing:.08em;text-transform:uppercase}
+.feature-rank{padding:4px 8px;border:1px solid #a85830;border-radius:999px;color:#ffd0ad;background:#30190f;font-size:10px;letter-spacing:.04em}
+.home-feature h1{max-width:630px;margin:0;color:#fff;font-size:clamp(34px,4.4vw,64px);font-weight:850;line-height:1.04;letter-spacing:-.045em;text-shadow:0 3px 20px #0009}
+.home-feature-meta{margin:12px 0 20px;color:#e5cfc2;font-size:15px;font-weight:550}
+.feature-actions{display:flex;gap:10px;flex-wrap:wrap}
+.feature-actions button{min-height:48px;padding:10px 18px;border:1px solid #ff9a68;border-radius:11px;background:linear-gradient(110deg,#ff9a5c,#ff642f);color:#241108;font-weight:750;box-shadow:0 5px 22px #ff6b3538}
+.feature-actions button.ghost{border-color:#6a4b3b;background:#120d0bbd;color:#fff4ec;box-shadow:none}
+.feature-actions button:hover{filter:brightness(1.09);transform:translateY(-1px)}
+.home-feature-dots{position:absolute;right:7vw;bottom:26px;display:flex;align-items:center;gap:8px;color:#d0ced8;font-size:12px}
+.home-feature-dots i{width:18px;height:5px;border-radius:10px;background:#73717a}
+.home-feature-dots i:first-of-type{width:27px;background:var(--accent)}
+.cstrip{background:#21160f;border-color:#805033;color:var(--text)}
+.cstrip:hover{border-color:var(--accent)}
+.home-shelf-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:22px 26px;padding:0 0 28px}
+.home-shelf{min-width:0}
+.home-shelf-wide{grid-column:1/-1}
+.home-shelf-head{display:flex;align-items:center;justify-content:space-between;gap:14px;margin:0 0 10px}
+.home-shelf-head h2{margin:0;color:var(--text);font-size:18px;font-weight:750;letter-spacing:-.02em}
+.home-shelf-head button{min-height:36px;padding:5px 8px;border:0;background:transparent;color:#e3a27c;font-size:13px;font-weight:650}
+.home-shelf-head button:hover{color:#ffb58b}
+.home-rail{min-width:0}
+.home-rail .bgrid,.home-rail .fbgrid,.home-rail .cgrid{display:flex;gap:11px;overflow-x:auto;overflow-y:hidden;margin:0;padding:0 0 7px;scroll-snap-type:x proximity;scrollbar-width:thin;scrollbar-color:#45434e transparent}
+.home-rail .bcard{flex:0 0 100px;scroll-snap-align:start;border-color:#352a25;background:var(--surface);border-radius:11px}
+.home-rail .bcard img{display:block;width:100%;height:auto;aspect-ratio:2/3;object-fit:cover}
+.home-rail .bcard .t{min-height:42px;padding:8px 8px 3px;color:var(--text);font-size:13px;font-weight:650}
+.home-rail .bcard .s{padding:0 8px 8px;color:var(--muted);font-size:11px}
+.home-rail .fcard{flex:0 0 140px;scroll-snap-align:start;border-color:#352a25;background:var(--surface)}
+.home-rail .fcard img{display:block;width:100%;height:auto;aspect-ratio:16/9;object-fit:cover}
+.home-rail .fcard .t{min-height:42px;padding:7px 8px 2px;color:var(--text);font-size:13px}
+.home-rail .fcard .s{padding:0 8px 8px;color:var(--muted);font-size:11px}
+.home-rail .ccard{flex:0 0 140px;scroll-snap-align:start;border-color:#352a25;background:var(--surface)}
+.home-rail .ccard .ct{color:var(--text)}.home-rail .ccard .ce{color:#ffb080}
+.home-rail .cbar{height:5px;background:#352b26}.home-rail .cbar i{background:var(--accent)}
+#home-continue .ccard:nth-child(n+5){display:none}
+#home-movie-mount .bcard:nth-child(n+9),#home-series-mount .bcard:nth-child(n+9),#home-anime-mount .bcard:nth-child(n+9){display:none}
+#home-football-mount .fcard:nth-child(n+6),#home-live-mount .fcard:nth-child(n+6){display:none}
+.home-rail .note{flex:0 0 100%;padding:12px;color:var(--muted)}
+.player-rail{position:relative;z-index:2;display:block;width:auto;min-height:0;max-height:100%;overflow:auto;overscroll-behavior:contain}
+.player-card{padding:16px;border:1px solid #49372b;border-radius:16px;background:linear-gradient(180deg,#17110e,#100d0b);box-shadow:0 16px 40px #0008}
+.player-heading{margin-bottom:6px}
+.player-collapse{display:inline-flex;align-items:center;justify-content:center;min-height:42px;padding:7px 12px;border:1px solid #64432f;border-radius:9px;background:#241912;color:var(--text);font-size:13px}
+.player-card video,.player-card iframe{min-height:160px;max-height:56vh}
+.player-empty{min-height:190px;flex-direction:column;gap:12px;background:radial-gradient(ellipse at 50% 35%,#24150e 0%,#0d0a09 72%);border-color:#4b3326;color:#e2c3ad}
+.player-empty::before{content:'▶';display:grid;place-items:center;width:52px;height:52px;border:1px solid #ff6b3566;border-radius:50%;background:#ff6b3521;color:#ff8c56;font-size:20px}
+.player-rail:not(.has-item):not(.is-loading):not(.has-error) .player-controls{display:none}
+.player-controls{margin-top:7px}
+.player-controls>button{min-height:36px;padding:7px 9px;font-size:12px}
+.nowbar{padding:6px 8px;font-size:12px}
+.nowbar button{min-height:34px;padding:5px 8px;font-size:11px}
+.player-rail.is-collapsed #player-content{display:none}
+.player-rail.is-collapsed .player-card{padding:9px 12px}
+.player-rail.is-collapsed .player-heading{margin:0}
+.player-rail.is-collapsed .player-status-mini{display:block}
+.player-rail.is-collapsed .player-collapse{font-size:0}
+.player-rail.is-collapsed .player-collapse::after{content:"เปิด";font-size:12px}
+.player-rail.is-loading .player-empty,.player-rail.has-error .player-empty{display:none}
+.search-view .browse-panels{display:none}
+.search-view .search-results{display:block}
+.search-results{max-width:1160px;margin:18px auto 36px}
+.search-toolbar{padding:0 0 10px;border-bottom:1px solid var(--stroke)}
+footer{margin:30px 0 0;padding:20px 0;border-top:1px solid #252631;color:#777b89}
+button,input,select{font-family:inherit}
+input[type=text],input[type=password],select{border-color:#303341;background:#151720;color:#f2f1f5}
+button{transition:transform .16s ease,filter .16s ease,border-color .16s ease}
+button:focus-visible,input:focus-visible,select:focus-visible,a:focus-visible,summary:focus-visible,[data-remote-activate]:focus-visible{outline:3px solid #ff9a68;outline-offset:4px;box-shadow:0 0 0 4px #08070a}
+.tabs button,.chips button,.frow button,.pager button{border:1px solid #30313b;background:#171922;color:#dad9e0}
+.tabs button.on,.chips button.on,.frow button.on{border-color:var(--accent);background:#432316;color:var(--text)}
+.card,.bcard,.fcard,.ccard{border-color:#292c36;background:#12141d}
+.card:hover,.bcard:hover,.fcard:hover,.ccard:hover{border-color:var(--accent)}
+.bcard .s,.fcard .s,.ccard .ce,.pager span{color:#aaa9b4}
+.pager button{border-radius:8px}
+.eps button.cur{background:var(--accent);color:var(--accent-ink)}
+.eps button.dup{background:#312014;color:#ffd2a8}
+#dupwarn{border-color:#9b6036;background:#301e13;color:#ffd2a8}
+@media(max-width:1120px){
+  .site-header{grid-template-columns:auto minmax(0,1fr);gap:10px 18px}
+  .header-tools{grid-column:1/-1;justify-content:space-between}
+  .header-search{flex:1}
+  #bigtabs{justify-content:flex-end}
+}
+@media(max-width:760px){
+  .app-shell{padding:0 16px}
+  .site-header{position:relative;grid-template-columns:auto 1fr;margin:0 -16px;padding:10px 16px}
+  .brand{min-width:0}.brand-name{font-size:21px}.brand-mark{width:36px;height:36px}
+  #bigtabs{grid-column:1/-1;grid-row:2;justify-content:flex-start;width:100%}
+  #bigtabs button{min-height:38px;padding:8px 11px;font-size:12px}
+  .header-tools{grid-column:1/-1;grid-row:3}
+  .header-search button{min-width:70px}
+  .home-feature{min-height:190px;max-height:280px;aspect-ratio:16/9;margin:0 -16px 14px}
+  .home-feature-copy{width:90%;padding:28px 24px}
+  .home-feature h1{font-size:clamp(32px,8vw,48px)}
+  .home-feature-meta{font-size:13px}
+  .home-feature-dots{right:18px;bottom:15px}
+  .home-shelf-grid{grid-template-columns:minmax(0,1fr);gap:18px}
+  .home-shelf-wide{grid-column:auto}
+.home-rail .bcard{flex-basis:90px}
+.home-rail .fcard{flex-basis:120px}
+.home-rail .ccard{flex-basis:120px}
+  .player-rail{right:10px;bottom:10px;width:min(390px,calc(100vw - 20px));max-height:66vh}
+  .player-card{padding:10px}
+  .player-card video,.player-card iframe{min-height:0;max-height:28vh}
+}
+@media(max-width:440px){
+  .header-tools{gap:7px}
+  .header-search input{padding:9px 10px;font-size:12px}
+  .header-search button{padding:7px 10px;font-size:12px}
+  .home-feature{min-height:170px;max-height:250px;aspect-ratio:16/9}
+  .home-feature-copy{width:100%;padding:24px 18px}
+  .home-feature-shade{background:linear-gradient(90deg,#090a10f2,#090a10a8 68%,#090a1050),linear-gradient(0deg,#090a10 0%,transparent 42%)}
+  .home-shelf-head h2{font-size:15px}
+.home-rail .bcard{flex-basis:80px}
+.home-rail .fcard{flex-basis:110px}
+}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+html.tv-remote-mode :focus-visible{outline:3px solid var(--leaf)!important;outline-offset:4px!important;box-shadow:0 0 0 4px rgba(11,16,14,.9)}
+[data-remote-activate]{scroll-margin:24px}
+@media(max-width:1000px){
+  .workspace{grid-template-columns:minmax(0,1fr);grid-template-rows:minmax(0,auto) minmax(0,1fr);gap:10px}
+  .player-rail{grid-row:1;right:auto;bottom:auto;width:auto;max-height:38vh;overflow:auto}
+  .player-rail.is-collapsed{position:relative;top:auto}
+  .discovery-column{grid-row:2;padding:0 4px 24px 0}
+  .player-card video,.player-card iframe{min-height:100px;max-height:24vh}
+  .player-empty{min-height:120px}
+}
+@media(max-width:760px){
+  .home-feature{min-height:150px;max-height:220px;aspect-ratio:16/9;margin:0 0 14px}
+  .home-feature-copy{width:100%;padding:24px 18px}
+  .home-feature-shade{background:linear-gradient(90deg,#08070af5,#08070ab0 68%,#08070a40),linear-gradient(0deg,#08070a 0%,transparent 42%)}
+}
+@media(max-width:440px){
+  .player-rail{max-height:34vh}
+  .home-feature{min-height:130px;max-height:180px;aspect-ratio:16/9}
+  .home-feature h1{font-size:clamp(28px,8vw,42px)}
+  .home-rail .bcard{flex-basis:90px}
+  .episode-picker{grid-template-columns:repeat(auto-fill,minmax(78px,1fr));gap:8px}
+}
+:root{--sticky-player-height:76px}
+html{height:auto;overflow-x:hidden;overflow-y:auto;scroll-padding-top:var(--sticky-player-height)}
+body{height:auto;min-height:100%;overflow-x:hidden;overflow-y:auto}
+.app-shell{display:block;height:auto;min-height:100dvh;padding-bottom:24px}
+.watch-stage{position:static;display:block;padding:0;background:none}
+.player-rail{position:relative;right:auto;bottom:auto;width:100%;max-height:none;overflow:visible;border:1px solid #49372b;border-radius:14px;background:#0d0b0c;box-shadow:none}
+.player-rail:not(.is-collapsed):not(.has-item):not(.is-loading):not(.has-error){width:100%}
+.player-rail.is-collapsed{width:100%}
+.player-card{min-height:0;padding:8px;border:0;border-radius:inherit;background:transparent;box-shadow:none}
+.player-heading{display:flex;align-items:center;gap:8px;margin:0 0 6px;padding:2px 2px 0}
+.player-heading h2{margin:0;font-size:13px;line-height:1.25}
+.player-status-mini{font-size:11px}
+.player-expand,.player-collapse{flex:0 0 auto;min-height:34px;padding:5px 9px;border:1px solid #64432f;border-radius:9px;background:#241912;color:var(--text);font-size:12px}
+.player-collapse{min-height:32px;padding:4px 9px}
+.player-content{display:grid;grid-template-columns:minmax(0,1.7fr) minmax(250px,.9fr);align-items:center;gap:12px}
+.player-rail:not(.has-item):not(.is-loading):not(.has-error) .player-content{grid-template-columns:minmax(0,1fr)}
+.player-media{position:relative;display:grid;place-items:center;min-width:0;aspect-ratio:16/9;overflow:hidden;border-radius:9px;background:#000}
+.player-rail:not(.has-item):not(.is-loading):not(.has-error) .player-media{aspect-ratio:2.15/1}
+.player-media>*{grid-area:1/1}
+.player-media .home-feature{width:100%;height:100%;aspect-ratio:auto}
+.player-media .player-empty{width:100%;height:100%;min-height:0}
+.player-tools{display:grid;align-content:center;gap:8px;min-width:0}
+.player-rail:not(.has-item):not(.is-loading):not(.has-error) .player-tools{display:none}
+.player-tools>.row{min-width:0;margin:0;flex-wrap:wrap}
+.player-tools select{max-width:100%}
+.player-controls{display:grid;grid-template-columns:1fr;gap:7px}
+.player-controls>button,.player-controls input[type=range]{width:100%;min-width:0}
+.player-rail:not(.has-item):not(.is-loading):not(.has-error) #player-empty{display:none}
+.player-rail.is-loading .home-feature,.player-rail.has-item .home-feature,.player-rail.has-error .home-feature{display:none}
+.player-card video,.player-card iframe{width:100%;height:100%;min-height:0;max-height:none;aspect-ratio:16/9;object-fit:contain;background:#000;border:0;border-radius:9px}
+.player-card iframe{height:100%!important}
+.player-empty{min-height:100px}
+.home-feature{width:100%;height:auto;min-height:0;aspect-ratio:16/9;margin:0;overflow:hidden;border:0;border-radius:9px}
+.home-feature-art{object-position:center 35%;opacity:.9}
+.home-feature-shade{background:linear-gradient(90deg,#08070af2 0%,#08070ab0 58%,#08070a30 100%),linear-gradient(0deg,#08070ac9,transparent 58%)}
+.home-feature-copy{width:min(90%,400px);padding:clamp(12px,4vw,28px)}
+.home-feature-kicker{gap:6px;margin-bottom:5px;font-size:10px}
+.home-feature h1{font-size:clamp(20px,4vw,34px)}
+.home-feature-meta{margin:7px 0 10px;font-size:12px}
+.feature-actions{gap:7px}
+.feature-actions button{min-height:34px;padding:6px 10px;font-size:12px}
+.home-feature-dots{display:none}
+.player-card:fullscreen{display:flex;flex-direction:column;justify-content:center;align-items:center;width:100vw;height:100dvh;max-height:100dvh;overflow:auto;padding:20px;border:0;border-radius:0;background:#050505;color:var(--text)}
+.player-card:fullscreen .player-heading,.player-card:fullscreen #player-content{width:min(100%,1600px)}
+.player-card:fullscreen .player-content{grid-template-columns:1fr;align-items:center;gap:12px;width:min(100%,1600px)}
+.player-card:fullscreen .player-media{width:100%;max-width:none;aspect-ratio:16/9;max-height:calc(100dvh - 150px)}
+.player-card:fullscreen .player-tools{display:grid;grid-template-columns:1fr;max-height:none;overflow:visible;width:100%}
+.player-card:fullscreen video,.player-card:fullscreen iframe{max-height:calc(100dvh - 150px)}
+.watch-stage.is-expanded{position:fixed;inset:0;z-index:1000;display:grid;place-items:center;padding:3vh 2vw;background:#000e}
+.watch-stage.is-expanded #player-rail{width:min(1280px,96vw);max-height:94dvh}
+.player-card:fullscreen .player-controls{grid-template-columns:1fr}
+.workspace{display:block;min-height:0;overflow:visible;margin-top:12px}
+.discovery-column{min-height:0;overflow:visible;padding:0 0 24px}
+.browse-panels>section,.browse-panels>div{scroll-margin-top:var(--sticky-player-height)}
+.filter-disclosure{margin:10px 0 14px;border:1px solid #342a25;border-radius:12px;background:#100e0d}
+.filter-disclosure>summary{display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:44px;padding:8px 12px;color:var(--text);font-weight:700;cursor:pointer;list-style:none}
+.filter-disclosure>summary::-webkit-details-marker{display:none}
+.filter-disclosure>summary::after{content:"＋";color:var(--accent);font-size:16px}
+.filter-disclosure[open]>summary::after{content:"−"}
+.filter-state{max-width:70%;overflow:hidden;color:var(--muted);font-size:12px;font-weight:500;text-overflow:ellipsis;white-space:nowrap}
+.filter-options{padding:7px 12px 10px;border-top:1px solid var(--border)}
+.filter-options .frow{margin:8px 0}
+.filter-options .frow:last-child{margin-bottom:0}
+.selection-panel{width:100%;margin:12px 0 0;padding:14px;border:1px solid var(--border);border-radius:14px;background:var(--surface);scroll-margin-top:var(--sticky-player-height)}
+.selection-panel h3{margin:0 0 8px;color:var(--text);font-size:18px}
+.selection-summary{align-items:flex-start;gap:14px;margin:0 0 10px}
+.selection-summary img{display:block;flex:0 0 88px;width:88px;height:124px;object-fit:cover;border:1px solid var(--border);border-radius:9px;background:#0d0b0c}
+.selection-summary img[hidden]{display:none}
+.selection-copy{min-width:0;flex:1}
+.selection-copy h3{margin:0 0 5px}
+.selection-description{margin:0 0 7px;color:var(--muted);font-size:13px;line-height:1.55}
+.selection-meta{margin:0 0 6px;color:var(--muted);font-size:12px}
+.selection-episode-heading{display:flex;align-items:center;gap:10px;margin:12px 0 8px;color:var(--text);font-weight:700}
+button,summary,[data-remote-activate],.card,.bcard,.fcard,.ccard,.src{cursor:pointer}
+.browse-panels>section,.browse-panels>div{animation:panel-enter .18s ease-out}
+@keyframes panel-enter{from{opacity:.7;transform:translateY(6px)}to{opacity:1;transform:translateY(0)}}
+@media(max-width:760px){
+  :root{--sticky-player-height:76px}
+  .selection-panel{padding:11px}
+  .selection-summary{gap:10px}
+  .selection-summary img{flex-basis:68px;width:68px;height:96px}
+  .selection-panel h3{font-size:16px}
+  .selection-description{font-size:12px}
+  .watch-stage{padding:6px 0}
+  .player-rail{width:100%;max-height:min(55vh,420px)}
+  .player-content{grid-template-columns:minmax(0,1fr)}
+  .player-media{width:min(100%,560px);margin:0 auto}
+  .player-tools{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .player-tools #vstatus,.player-tools #nowbar,.player-tools #dupwarn,.player-tools #directbox{grid-column:1/-1}
+  .player-card:fullscreen .player-content{grid-template-columns:1fr}
+  .player-card:fullscreen .player-tools{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .player-card video,.player-card iframe{max-height:none}
+  .home-feature-copy{width:96%;padding:12px 14px}
+  .home-feature h1{font-size:clamp(18px,5.5vw,26px)}
+  .home-feature-meta{margin:5px 0 7px;font-size:11px}
+  .feature-actions button{min-height:30px;padding:4px 8px;font-size:11px}
+  .feature-actions button.ghost{display:none}
+}
+@media(prefers-reduced-motion:reduce){.browse-panels>section,.browse-panels>div{animation:none}}
 </style></head>
 <body>
 <div class="app-shell">
-<header class="hero" id="app-header">
-<h1>⚡ NX</h1>
-<p>ค้นหาซีรี่ส์ + อนิเมะจากเว็บฟรีทั่วเน็ต แล้วดูแบบไร้โฆษณาในที่เดียว</p>
+<header class="site-header" id="app-header">
+<a class="brand" href="#" onclick="switchPanel('home',document.querySelector('#bigtabs button[data-p=home]'));return false" aria-label="eco-nx หน้าหลัก">
+<span class="brand-mark">▷</span><span class="brand-name">eco-nx<span class="brand-subtitle">watch everything</span></span>
+</a>
+<nav class="tabs" id="bigtabs" aria-label="หมวดคอนเทนต์">
+<button data-p="home" class="on" onclick="switchPanel('home',this)">Home</button>
+<button data-p="movie" onclick="switchPanel('movie',this)">Movies</button>
+<button data-p="series" onclick="switchPanel('series',this)">Series</button>
+<button data-p="anime" onclick="switchPanel('anime',this)">Anime</button>
+<button data-p="football" onclick="switchPanel('football',this)">⚽ Football</button>
+<button data-p="football-live" onclick="switchPanel('football-live',this)">🔴 Live</button>
+<button data-p="cont" onclick="switchPanel('cont',this)" id="tabcont">ดูต่อ</button>
+</nav>
+<div class="header-tools">
 <div class="row header-search">
-<input type="text" id="q" placeholder="🔍 ค้นหาชื่อเรื่องหรือคลิป YouTube..." aria-label="ค้นหาชื่อเรื่องหรือคลิป YouTube">
-<button onclick="search()">ค้นหา</button>
+<input type="text" id="q" placeholder="ค้นหาชื่อเรื่องหรือทีม..." aria-label="ค้นหาชื่อเรื่องหรือทีม">
+<button onclick="search()" aria-label="ค้นหา">ค้นหา</button>
 </div>
+<details class="utility-panel">
+<summary title="ลิงก์ตรงและแหล่งดู" aria-label="ลิงก์ตรงและแหล่งดู">⋯</summary>
+<div class="utility-content">
+<p class="utility-label">เปิดลิงก์ตรง</p>
 <div class="row direct-input">
-<label for="u">วางลิงก์ตรง</label>
 <input type="text" id="u" placeholder="วาง URL เพื่อเปิดในเครื่องเล่น" aria-label="วางลิงก์ตรง">
-<button onclick="resolve()">ดูแบบคลีน</button>
+<button onclick="resolve()">▶ ดูเลย</button>
 </div>
 <p id="resolve-error" class="note" role="alert" aria-live="polite"></p>
-<div class="srcs"><span class="note">แหล่งเบื้องหลัง:</span><span class="src" style="cursor:pointer" onclick="jumpSource('anime-hit')">anime-hit</span><span class="src" style="cursor:pointer" onclick="jumpSource('037HD')">037HD</span><span class="src" style="cursor:pointer" onclick="jumpSource('14K')">14K</span><span class="src" style="cursor:pointer" onclick="jumpSource('AnimePahe')">AnimePahe</span><span class="src" style="cursor:pointer" onclick="jumpSource('YouTube')">YouTube</span><span class="src" style="cursor:pointer" onclick="jumpSource('+ทั่วเน็ต')">+ทั่วเน็ต</span></div>
-<div class="cstrip" id="contstrip" onclick="contTop()" title="เปิดดูต่อ"></div>
+<div class="srcs"><span class="note">แหล่งค้นหา:</span><span class="src" onclick="jumpSource('anime-hit')">anime-hit</span><span class="src" onclick="jumpSource('037HD')">037HD</span><span class="src" onclick="jumpSource('14K')">14K</span><span class="src" onclick="jumpSource('AnimePahe')">AnimePahe</span><span class="src" onclick="jumpSource('YouTube')">YouTube</span><span class="src" onclick="jumpSource('+ทั่วเน็ต')">+ทั่วเน็ต</span></div>
+</div>
+</details>
 </header>
-<h2 class="nav-heading">📚 เลือกดูจากฐานข้อมูล</h2>
-<div class="tabs" id="bigtabs">
-<button data-p="anime" class="on" onclick="switchPanel('anime',this)">🎌 อนิเมะ</button>
-<button data-p="movie" onclick="switchPanel('movie',this)">🎬 หนัง</button>
-<button data-p="series" onclick="switchPanel('series',this)">📺 ซีรี่ส์</button>
-<button data-p="football" onclick="switchPanel('football',this)">⚽ ดูบอลย้อนหลัง</button>
-<button data-p="football-live" onclick="switchPanel('football-live',this)">📡 ดูบอลสด</button>
-<button data-p="cont" onclick="switchPanel('cont',this)" id="tabcont">⏱ ดูต่อ</button>
+<section class="watch-stage" id="watch-stage" aria-label="เรื่องแนะนำและเครื่องเล่น">
+<aside class="player-rail" id="player-rail">
+<section class="player-card" id="player-card" aria-label="เครื่องเล่น">
+<div class="player-heading">
+<div style="min-width:0;flex:1">
+<h2 id="player-title">เลือกเรื่องเพื่อเริ่มดู</h2>
+<div class="player-status-mini" id="player-status-mini">พร้อมดู</div>
+</div>
+<button id="player-expand" class="player-expand" type="button" aria-label="ขยายเต็มจอ" title="ขยายเต็มจอ" onclick="togglePlayerSize()">⛶ เต็มจอ</button>
+<button class="player-collapse" type="button" aria-expanded="true" onclick="togglePlayer()">ย่อ</button>
+</div>
+<div id="player-content" class="player-content">
+<div class="player-media">
+<section class="home-feature" aria-label="เรื่องแนะนำ">
+<img class="home-feature-art" id="home-feature-art" alt="" loading="lazy">
+<div class="home-feature-shade"></div>
+<div class="home-feature-copy">
+<div class="home-feature-kicker"><span id="home-feature-kicker">FEATURED · MOVIE</span><span class="feature-rank" id="home-feature-rank" hidden>★ แนะนำ</span></div>
+<h1 id="home-feature-title">ค้นพบเรื่องที่ใช่</h1>
+<p class="home-feature-meta" id="home-feature-meta">Movies · Series · Anime · Football</p>
+<div class="feature-actions">
+<button type="button" onclick="openHomeFeature()">▶ ดูเลย</button>
+<button class="ghost" type="button" onclick="openCategory('movie')">＋ เลือกหนัง</button>
+</div>
+</div>
+<div class="home-feature-dots" aria-hidden="true"><span id="home-feature-index">01</span> / 01 <i></i><i></i><i></i></div>
+</section>
+<div class="player-empty" id="player-empty">เลือกเรื่อง ตอน หรือช่องสัญญาณจากคอลัมน์รายการเพื่อเริ่มดู</div>
+<video id="v" controls playsinline tabindex="0" style="display:none"></video>
+<iframe id="yt" style="display:none;width:100%;height:70vh;border:0" allowfullscreen allow="autoplay; encrypted-media"></iframe>
+</div>
+<div class="player-tools">
+<div id="vstatus" class="note" style="display:none;margin-top:10px;padding:8px 12px;background:#1a2333;border-radius:10px"></div>
+<div class="row" id="qrow" style="display:none">
+<span class="note" id="playmode"></span>
+<select id="qsel" style="width:auto"></select>
+</div>
+<div class="nowbar" id="nowbar" style="display:none">
+<button id="prevbtn" onclick="stepEp(-1)">◀ ตอนก่อน</button><b id="nowtxt">-</b><button id="nextbtn" onclick="stepEp(1)">ตอนถัดไป ▶</button>
+</div>
+<div id="dupwarn" class="note" style="display:none;margin-top:8px;padding:8px 12px;border-radius:10px"></div>
+<div class="row player-controls">
+<button onclick="skipIntro()">⏩ ข้ามเพลงเปิด (<span id="skipval">2:00</span>)</button>
+<input id="skip" type="range" min="0" max="600" step="5" value="120" style="flex:1" oninput="document.getElementById('skipval').textContent=fmtT(this.value)">
+</div>
+<div class="row" id="directbox" style="display:none">
+<span class="note" id="directurl" style="flex:1;overflow:hidden;text-overflow:ellipsis;white-space:nowrap"></span>
+<button class="ghost" onclick="copyDirect()">📋 ก็อปลิงก์</button>
+</div>
+</div>
+</div>
+</section>
+</aside>
+</section>
+<div id="series-episodes" class="selection-panel" style="display:none"></div>
+<div id="webdetail" class="selection-panel" style="display:none">
+<div class="row selection-summary">
+<img id="wdimg" alt="" hidden>
+<div class="selection-copy"><h3 id="wdtitle"></h3><p class="selection-meta" id="wdmeta"></p><p class="selection-description" id="wdsummary"></p><p class="note" id="wdcount"></p>
+<div class="row"><button onclick="resolve()">▶ ดูเลย</button><button class="ghost" id="wdsrc">เปิดต้นทาง</button></div>
+</div></div>
+<div class="row"><button class="ghost" onclick="toggleOrder()" id="ordbtn2">เรียง: เก่า → ใหม่</button></div>
+<div id="wdeps" class="eps episode-picker"></div>
+</div>
+<div id="epsec" class="selection-panel" style="display:none">
+<h3 id="eptitle"></h3>
+<div class="row"><button class="ghost" onclick="toggleOrder()" id="ordbtn">เรียง: เก่า → ใหม่</button><span class="note" id="epcount"></span></div>
+<div id="eps" class="eps episode-picker"></div>
 </div>
 <main class="workspace" id="workspace">
 <div class="discovery-column">
 <div class="browse-panels" id="browse-panels">
+<section id="panel-home">
+<div class="home-shelf-grid">
+<section class="home-shelf home-shelf-wide" id="home-continue">
+<div class="home-shelf-head"><h2>Continue Watching</h2><button type="button" onclick="openCategory('cont')">ดูทั้งหมด ›</button></div>
+<div id="contstrip" class="cstrip" onclick="contTop()" title="เปิดดูต่อ"></div>
+<div class="home-rail" id="home-cont-mount"></div>
+</section>
+<section class="home-shelf" id="home-movies">
+<div class="home-shelf-head"><h2>Trending Movies</h2><button type="button" onclick="openCategory('movie')">ดูทั้งหมด ›</button></div>
+<div class="home-rail" id="home-movie-mount"></div>
+</section>
+<section class="home-shelf" id="home-series">
+<div class="home-shelf-head"><h2>Popular Series</h2><button type="button" onclick="openCategory('series')">ดูทั้งหมด ›</button></div>
+<div class="home-rail" id="home-series-mount"></div>
+</section>
+<section class="home-shelf" id="home-anime">
+<div class="home-shelf-head"><h2>✦ Anime Picks</h2><button type="button" onclick="openCategory('anime')">ดูทั้งหมด ›</button></div>
+<div class="home-rail" id="home-anime-mount"></div>
+</section>
+<section class="home-shelf" id="home-football">
+<div class="home-shelf-head"><h2>Football Replays</h2><button type="button" onclick="openCategory('football')">ดูทั้งหมด ›</button></div>
+<div class="home-rail" id="home-football-mount"></div>
+</section>
+<section class="home-shelf home-shelf-wide" id="home-live">
+<div class="home-shelf-head"><h2>🔴 Football Live</h2><button type="button" onclick="openCategory('football-live')">ดูทั้งหมด ›</button></div>
+<div class="home-rail" id="home-live-mount"></div>
+</section>
+</div>
+</section>
 <div id="panel-anime">
 <h3>🎌 อนิเมะ (hit-anime)</h3>
 <div class="tabs" id="sitetabs">
@@ -228,12 +615,18 @@ footer{color:#819187}
 <button data-s="hit-onair" onclick="setH('cat','hit-onair',this)">📡 กำลังฉาย</button>
 <button data-s="hit-finished" onclick="setH('cat','hit-finished',this)">✅ จบแล้ว</button>
 </div>
-<div class="frow"><span class="flabel">ประเภท:</span><span id="hgenres"></span></div>
-<div class="bgrid" id="sitebrowse"></div>
+<details class="filter-disclosure">
+<summary><span>ตัวกรองประเภท</span><span class="filter-state" id="anime-filter-state">ทั้งหมด</span></summary>
+<div class="filter-options"><div class="frow"><span class="flabel">ประเภท:</span><span id="hgenres"></span></div></div>
+</details>
+<div id="sitebrowse-mount"><div class="bgrid" id="sitebrowse"></div></div>
 <div class="pager" id="pg-hit" style="display:none"></div>
 </div>
 <div id="panel-movie" style="display:none">
 <h3 id="moviehead">🎬 หนัง</h3>
+<details class="filter-disclosure">
+<summary><span>ตัวกรองหนัง</span><span class="filter-state" id="movie-filter-state">037hd</span></summary>
+<div class="filter-options">
 <div class="frow"><span class="flabel">แหล่ง:</span><span id="msrc"></span></div>
 <div id="m_o37">
 <div class="frow"><span class="flabel">ประเภท:</span><span id="mgenre"></span></div>
@@ -246,11 +639,16 @@ footer{color:#819187}
 <div class="frow"><span class="flabel">ค้นหา:</span><input id="m14q" placeholder="ค้นหาใน 14kmovies" style="flex:1;min-width:160px" onkeydown="if(event.key==='Enter')m14Search()"><button onclick="m14Search()">🔎 ค้น</button><button class="ghost" onclick="m14Search('')">ล้าง</button></div>
 </div>
 <div class="frow"><span class="flabel">เรียงตาม:</span><span id="msort"></span></div>
-<div class="bgrid" id="moviebrowse"></div>
+</div>
+</details>
+<div id="moviebrowse-mount"><div class="bgrid" id="moviebrowse"></div></div>
 <div class="pager" id="pg-movie" style="display:none"></div>
 </div>
 <div id="panel-series" style="display:none">
 <h3>📺 ซีรี่ส์</h3>
+<details class="filter-disclosure">
+<summary><span>ตัวกรองซีรี่ส์</span><span class="filter-state" id="series-filter-state">037hd</span></summary>
+<div class="filter-options">
 <div class="frow"><span class="flabel">แหล่ง:</span><span id="ssrc"></span></div>
 <div id="s_o37">
 <div class="frow"><span class="flabel">ประเภท:</span><span id="sgenre"></span></div>
@@ -266,7 +664,9 @@ footer{color:#819187}
 <div id="s_sdet">
 <div class="frow"><span class="flabel">หมวด:</span><span id="sdetcats"></span></div>
 </div>
-<div class="bgrid" id="seriesbrowse"></div>
+</div>
+</details>
+<div id="seriesbrowse-mount"><div class="bgrid" id="seriesbrowse"></div></div>
 <div class="pager" id="pg-series" style="display:none"></div>
 </div>
 <div id="panel-football" style="display:none">
@@ -275,7 +675,7 @@ footer{color:#819187}
 <div class="frow"><span class="flabel">ลีก:</span><span id="fbfleagues"></span></div>
 <div class="frow"><span class="flabel">แหล่ง:</span><span id="fbfsrcs"></span></div>
 <div class="frow"><span class="flabel">ค้นหา:</span><input id="fbfq" placeholder="ชื่อทีม/คู่ เช่น manchester, real" style="flex:1;min-width:160px" onkeydown="if(event.key==='Enter')fbfSearch()"><button onclick="fbfSearch()">🔎 ค้น</button><button class="ghost" onclick="fbfSearch('')">ล้าง</button></div>
-<div class="fbgrid" id="fbfgrid"></div>
+<div id="fbfgrid-mount"><div class="fbgrid" id="fbfgrid"></div></div>
 <div class="row" id="fbfmore" style="display:none"><button class="ghost" onclick="fbfMore()">⬇ โหลดย้อนหลังอีก</button><span class="note" id="fbfstat"></span></div>
 <div id="fbfdetail" style="display:none">
 <div class="row" style="align-items:flex-start">
@@ -291,7 +691,7 @@ footer{color:#819187}
 <h3>📡 ดูบอลสด — ทุกลีก ทุกคู่</h3>
 <div class="frow"><span class="flabel">ลีก:</span><span id="fblleagues"></span></div>
 <div class="frow"><span class="flabel">สถานะ:</span><span id="fblstatus"></span></div>
-<div class="fbgrid" id="fblgrid"></div>
+<div id="fblgrid-mount"><div class="fbgrid" id="fblgrid"></div></div>
 <div id="fbldetail" style="display:none">
 <div class="row" style="align-items:flex-start">
 <img id="fblimg" style="width:250px;max-width:100%;height:auto;aspect-ratio:500/320;object-fit:contain;border-radius:10px;background:#0d1117">
@@ -304,66 +704,21 @@ footer{color:#819187}
 </div>
 <div id="panel-cont" style="display:none">
 <h3>⏱ ดูต่อ</h3>
+<div id="continue-panel-mount">
+<div id="continue-mount">
 <p class="note" id="contempty" style="display:none">ยังไม่มีประวัติ — เปิดซีรี่ส์แล้วกดเล่นตอนไหนก็ได้ ที่นี่จะจำตอนล่าสุด + วินาทีที่ค้างไว้ให้</p>
 <div class="cgrid" id="contlist"></div>
 </div>
+</div>
+</div>
  </div>
-<div id="series-episodes" style="display:none"></div>
 <section class="search-results" id="search-results" aria-live="polite">
 <div class="search-toolbar"><h2 id="search-label">ผลการค้นหา</h2><button class="ghost" type="button" onclick="leaveSearchView()">กลับไปดูหมวด</button></div>
 <div id="results" class="grid"></div>
 <h3 id="webhead" style="display:none">🌐 จากทั่วเน็ต</h3>
 <div id="webres" class="web"></div>
-<div id="webdetail" style="display:none">
-<div class="row" style="align-items:flex-start">
-<img id="wdimg" style="width:120px;height:170px;object-fit:cover;border-radius:10px;background:#222">
-<div style="flex:1"><h3 id="wdtitle" style="margin:0 0 6px"></h3>
-<p class="note" id="wdcount"></p>
-<div class="row"><button onclick="resolve()">▶ ดูเลย</button><button class="ghost" id="wdsrc">เปิดต้นทาง</button></div>
-</div></div>
-<div class="row"><button class="ghost" onclick="toggleOrder()" id="ordbtn2">เรียง: เก่า → ใหม่</button></div>
-<div id="wdeps" class="eps"></div>
-</div>
-<div id="epsec" style="display:none">
-<h3 id="eptitle"></h3>
-<div class="row"><button class="ghost" onclick="toggleOrder()" id="ordbtn">เรียง: เก่า → ใหม่</button><span class="note" id="epcount"></span></div>
-<div id="eps" class="eps"></div>
-</div>
  </section>
 </div>
-<aside class="player-rail" id="player-rail">
-<section class="player-card" id="player-card" aria-label="เครื่องเล่น">
-<div class="player-heading">
-<div style="min-width:0;flex:1">
-<h2 id="player-title">เลือกเรื่องเพื่อเริ่มดู</h2>
-<div class="player-status-mini" id="player-status-mini">พร้อมดู</div>
-</div>
-<button class="player-collapse" type="button" aria-expanded="true" onclick="togglePlayer()">ย่อ</button>
-</div>
-<div id="player-content">
-<div class="player-empty" id="player-empty">เลือกเรื่อง ตอน หรือช่องสัญญาณจากคอลัมน์รายการเพื่อเริ่มดู</div>
-<div id="vstatus" class="note" style="display:none;margin-top:10px;padding:8px 12px;background:#1a2333;border-radius:10px"></div>
-<video id="v" controls playsinline style="display:none"></video>
-<div class="row" id="qrow" style="display:none">
-<span class="note" id="playmode"></span>
-<select id="qsel" style="width:auto"></select>
-</div>
-<iframe id="yt" style="display:none;width:100%;height:70vh;border:0" allowfullscreen allow="autoplay; encrypted-media"></iframe>
-<div class="nowbar" id="nowbar" style="display:none">
-<button id="prevbtn" onclick="stepEp(-1)">◀ ตอนก่อน</button><b id="nowtxt">-</b><button id="nextbtn" onclick="stepEp(1)">ตอนถัดไป ▶</button>
-</div>
-<div id="dupwarn" class="note" style="display:none;margin-top:8px;padding:8px 12px;border-radius:10px"></div>
-<div class="row player-controls">
-<button onclick="skipIntro()">⏩ ข้ามเพลงเปิด (<span id="skipval">2:00</span>)</button>
-<input id="skip" type="range" min="0" max="600" step="5" value="120" style="flex:1" oninput="document.getElementById('skipval').textContent=fmtT(this.value)">
-</div>
-<div class="row" id="directbox" style="display:none">
-<span class="note" id="directurl" style="flex:1;overflow:hidden;text-overflow:ellipsis;white-space:nowrap"></span>
-<button class="ghost" onclick="copyDirect()">📋 ก็อปลิงก์</button>
-</div>
-</div>
-</section>
-</aside>
 </main>
 <footer>eco_nx • Vercel + Cloudflare Worker • ดูบนมือถือ / Smart TV ได้ • ข้อมูลจากเว็บฟรี</footer>
 </div>
@@ -423,7 +778,37 @@ async function pPost(url,body,headers,ref){
 }
 function hostOf(url){try{return new URL(url).hostname.replace(/^www\./,'')}catch(e){return''}}
 function setMode(t){document.getElementById('qrow').style.display='flex';document.getElementById('playmode').textContent=t;const mini=document.getElementById('player-status-mini');if(mini)mini.textContent=t;}
-function setLoading(msg){const el=document.getElementById('vstatus');if(!el)return;if(msg){el.style.display='block';el.textContent=msg;}else{el.style.display='none';el.textContent='';}const mini=document.getElementById('player-status-mini');if(mini)mini.textContent=msg||(document.getElementById('playmode').textContent||'พร้อมดู');}
+function revealPlayer(){
+  const rail=document.getElementById('player-rail');
+  rail.classList.remove('is-loading','has-error');
+  rail.classList.add('has-item');
+  const status=document.getElementById('vstatus');status.style.display='none';status.textContent='';
+}
+function showPlayerError(message){
+  const rail=document.getElementById('player-rail');
+  rail.classList.remove('has-item','is-loading');
+  rail.classList.add('has-error');
+  const v=document.getElementById('v');v.pause();v.removeAttribute('src');v.load();
+  const frame=document.getElementById('yt');frame.style.setProperty('display','none','important');frame.removeAttribute('src');
+  if(window._hls){try{window._hls.destroy()}catch(e){}window._hls=null;}
+  const status=document.getElementById('vstatus');status.style.display='block';status.textContent='✖ '+message;
+  document.getElementById('player-status-mini').textContent='เล่นไม่ได้';
+}
+function setLoading(msg){
+  const el=document.getElementById('vstatus'),rail=document.getElementById('player-rail');
+  if(msg){
+    rail.classList.remove('has-item','has-error');rail.classList.add('is-loading');
+    const v=document.getElementById('v');v.pause();v.removeAttribute('src');v.load();
+    const frame=document.getElementById('yt');frame.style.setProperty('display','none','important');frame.removeAttribute('src');
+    if(window._hls){try{window._hls.destroy()}catch(e){}window._hls=null;}
+    el.style.display='block';el.textContent=msg;
+  }else{
+    rail.classList.remove('is-loading');
+    if(!rail.classList.contains('has-error')){el.style.display='none';el.textContent='';}
+  }
+  const mini=document.getElementById('player-status-mini');
+  if(mini)mini.textContent=msg||(document.getElementById('playmode').textContent||'พร้อมดู');
+}
 function buildQSel(h,levels,cur){
   const sel=document.getElementById('qsel');sel.innerHTML='';
   const auto=document.createElement('option');auto.value='-1';auto.textContent='Auto';
@@ -439,7 +824,7 @@ function showVideo(){
   const f=document.getElementById('yt');
   f.style.setProperty('display','none','important');
   if(f.getAttribute('src'))f.removeAttribute('src');
-  const v=document.getElementById('v');v.style.setProperty('display','block','important');return v;
+  const v=document.getElementById('v');revealPlayer();v.style.setProperty('display','block','important');return v;
 }
 function play(src,ref,onFail,forceProxy,opts){
   opts=opts||{};
@@ -447,7 +832,7 @@ function play(src,ref,onFail,forceProxy,opts){
   if(window._hls){try{window._hls.destroy()}catch(e){}window._hls=null}
   v.pause();v.removeAttribute('src');v.load();
   document.getElementById('qsel').innerHTML='';
-  let failed=false;const fail=()=>{if(failed)return;failed=true;onFail&&onFail();};
+  let failed=false;const fail=()=>{if(failed)return;failed=true;if(onFail)onFail();else showPlayerError('ไม่สามารถเชื่อมต่อกับตัวเล่นได้');};
   const tryPlay=()=>v.play().catch(()=>{});
   const start=forceProxy?proxied(src,ref):src;
   if(isHlsUrl(src)&&window.Hls&&Hls.isSupported()){const h=new Hls({
@@ -506,7 +891,7 @@ function playYT(id){
   const v=document.getElementById('v');v.style.setProperty('display','none','important');
   v.pause();try{v.removeAttribute('src');v.load();}catch(e){}
   if(window._hls){try{window._hls.destroy();}catch(e){}window._hls=null;}
-  const f=document.getElementById('yt');f.style.setProperty('display','block','important');
+  const f=document.getElementById('yt');revealPlayer();f.style.setProperty('display','block','important');
   f.src='https://www.youtube.com/embed/'+id+'?autoplay=1&rel=0';
 }
 function ytId(url){const m=url.match(/[?&]v=([\w-]{6,})/)||url.match(/youtu\.be\/([\w-]{6,})/)||url.match(/\/embed\/([\w-]{6,})/);return m?m[1]:null;}
@@ -517,7 +902,7 @@ function playEmbed(url){
   const v=document.getElementById('v');v.style.setProperty('display','none','important');
   v.pause();try{v.removeAttribute('src');v.load();}catch(e){}
   if(window._hls){try{window._hls.destroy();}catch(e){}window._hls=null;}
-  const f=document.getElementById('yt');
+  const f=document.getElementById('yt');revealPlayer();
   f.style.setProperty('display','block','important');f.src=url;
 }
 async function scanDrive(html){
@@ -712,6 +1097,7 @@ async function o37DupMap(seriesId,eps){
 async function resolveO37Episode(seriesId,epDbId,epNum,title,idx,dupOfEp){
   const label=title+' — EP.'+epNum,keep=(typeof idx==='number'&&idx>=0)?idx:-1;
   setLoading('⏳ กำลังโหลด '+label+' …');
+  let error='';
   try{
     const j=await fetchO37Stream(seriesId,epDbId);
     play(j.src,j.ref||'',null,j.proxy);LAST_DIRECT=j.proxy?proxied(j.src,j.ref||''):j.src;
@@ -720,8 +1106,9 @@ async function resolveO37Episode(seriesId,epDbId,epNum,title,idx,dupOfEp){
     setNow(label,keep);
     noteDup(title,epNum,dupOfEp,j.src);
     if(keep>=0)[EP[keep-1],EP[keep+1]].forEach(n=>{if(n&&n.dbId)fetchO37Stream(seriesId,n.dbId).catch(()=>{});});
-  }catch(e){alert(e.message);setNow(label,keep);}
+  }catch(e){error=e instanceof Error?e.message:String(e);}
   finally{setLoading('');}
+  if(error)showPlayerError('โหลด '+label+' ไม่สำเร็จ: '+error);
 }
 function isSeriesUrl(url){
   if(/037hddd\.com\/watch\/series\/\d+/.test(url))return true;
@@ -920,25 +1307,25 @@ function contPlay(k){
     SERIES_URL=r.seriesUrl;
     switchPanel('series',document.querySelector('#bigtabs button[data-p=series]'));
     expandSeries(r.seriesUrl,r.title);
-    setTimeout(()=>{const el=document.getElementById('series-episodes');if(el)el.scrollIntoView({behavior:'smooth',block:'center'});},120);
+    setTimeout(()=>{const el=document.getElementById('series-episodes');if(el)focusSelectionPanel(el);},120);
   }else if(PEND_URL){
     document.getElementById('u').value=PEND_URL;
     setNow(PEND_LABEL,-1);PEND_EP=null;
     resolve();scrollV();
   }
 }
-function setNow(l,i){CUR={label:l,idx:i};const rail=document.getElementById('player-rail');if(rail)rail.classList.add('has-item');const title=document.getElementById('player-title');if(title)title.textContent=l||'בחרת פריט';document.getElementById('nowbar').style.display='flex';
+function setNow(l,i){CUR={label:l,idx:i};const title=document.getElementById('player-title');if(title)title.textContent=l||'เลือกเรื่องเพื่อเริ่มดู';document.getElementById('nowbar').style.display='flex';
   document.getElementById('nowtxt').textContent='▶ กำลังดู: '+l;
   const h=EP.length>0&&i>=0;document.getElementById('prevbtn').disabled=!h||i<=0;document.getElementById('nextbtn').disabled=!h||i>=EP.length-1;
   hStart(l,i);}
-function highlightEp(box,n){if(!box)return;[...box.children].forEach(b=>b.classList.toggle('cur',b.textContent==='EP.'+n));}
+function highlightEp(box,n){if(!box)return;[...box.children].forEach(b=>{const selected=b.textContent==='EP.'+n;b.classList.toggle('cur',selected);b.setAttribute('aria-pressed',String(selected));});}
 function playEp(e,i){highlightEp(document.getElementById('eps'),e.ep);
   document.getElementById('u').value=e.url;setNow((EPTITLE?EPTITLE+' — ':'')+'EP.'+e.ep,i);resolve();}
 function playEpIndex(i){
   if(i<0||i>=EP.length)return;const e=EP[i];
   [document.querySelector('#series-episodes .eps'),document.getElementById('eps'),document.getElementById('wdeps')].forEach(b=>highlightEp(b,e.ep));
+  if(e.play){e.play();return;}
   setNow((EPTITLE?EPTITLE+' — ':'')+'EP.'+e.ep,i);
-  if(e.play){setLoading('⏳ กำลังโหลด '+CUR.label+' …');e.play();return;}
   document.getElementById('u').value=e.url;if(e.ref)FORCE_REF=e.ref;resolve();
 }
 function stepEp(d){if(CUR.idx<0||!EP.length)return;playEpIndex(CUR.idx+d);}
@@ -991,16 +1378,61 @@ function platform(p){
   document.getElementById('q').value=p+' ซีรี่ส์น่าดู';
   siteSearch(p+' series');
 }
+function hideSelectionPanels(){
+  ['series-episodes','webdetail','epsec'].forEach(id=>{document.getElementById(id).style.display='none';});
+}
+function showSelectionPanel(id){
+  hideSelectionPanels();
+  const panel=document.getElementById(id);
+  panel.style.display='block';
+  return panel;
+}
+function focusSelectionPanel(panel){
+  const stage=document.getElementById('watch-stage');
+  const bottom=stage?.getBoundingClientRect().bottom||0;
+  const top=window.scrollY+panel.getBoundingClientRect().top-bottom-12;
+  window.scrollTo({top:Math.max(0,top),behavior:'smooth'});
+}
+function buildSelectionSummary(title,metadata={}){
+  const row=document.createElement('div');row.className='selection-summary';
+  const img=document.createElement('img');img.alt='';img.hidden=!metadata.cover;
+  if(metadata.cover){img.src=metadata.cover;img.onerror=()=>{img.hidden=true;};}
+  const copy=document.createElement('div');copy.className='selection-copy';
+  const heading=document.createElement('h3');heading.textContent=title;
+  const meta=document.createElement('p');meta.className='selection-meta';
+  meta.textContent=[metadata.src,metadata.badge].filter(Boolean).join(' · ');
+  const synopsis=document.createElement('p');synopsis.className='selection-description';
+  synopsis.textContent=metadata.description||metadata.summary||metadata.overview||'เลือกตอนด้านล่างเพื่อเริ่มรับชม';
+  copy.append(heading,meta,synopsis);row.append(img,copy);
+  return row;
+}
+function updateSelectionSynopsis(panel,html){
+  const node=panel.querySelector('.selection-description');
+  if(!node)return;
+  const doc=new DOMParser().parseFromString(html,'text/html');
+  const description=doc.querySelector('meta[property="og:description"],meta[name="description"],meta[name="twitter:description"]')?.content?.trim();
+  if(description)node.textContent=description.slice(0,420);
+}
+function loadSelectionSynopsis(url,panel){
+  const node=panel.querySelector('.selection-description');
+  if(!node)return;
+  pGet(url).then(html=>{
+    if(!node.isConnected||panel.style.display==='none')return;
+    updateSelectionSynopsis(panel,html);
+    if(node.textContent==='เลือกตอนด้านล่างเพื่อเริ่มรับชม')node.textContent='ต้นทางไม่มีเรื่องย่อ';
+  }).catch(()=>{
+    if(node.isConnected&&panel.style.display!=='none'&&node.textContent==='เลือกตอนด้านล่างเพื่อเริ่มรับชม')node.textContent='อ่านเรื่องย่อจากต้นทางไม่ได้';
+  });
+}
 async function search(){
   const q=document.getElementById('q').value.trim();if(!q)return;
   siteSearch(q);
 }
 async function siteSearch(q){
   document.body.classList.add('search-view');
+  window.scrollTo({top:0,behavior:'smooth'});
   document.getElementById('search-label').textContent='ผลการค้นหา: '+q;
-  document.getElementById('webdetail').style.display='none';
-  document.getElementById('epsec').style.display='none';
-  document.getElementById('series-episodes').style.display='none';
+  hideSelectionPanels();
   const g=document.getElementById('results');g.innerHTML='<p class="note">🔎 กำลังค้นใน 037hd + hit-anime + seriesdet + YouTube...</p>';
   document.getElementById('webhead').style.display='none';
   document.getElementById('webres').innerHTML='';
@@ -1016,7 +1448,7 @@ async function siteSearch(q){
         const im=document.createElement('img');im.loading='lazy';im.src=m.cover||'';
         const t=document.createElement('div');t.textContent=m.title;
         const s=document.createElement('div');s.className='badge';s.textContent='⬢ '+gr.site+(m.badge?' • '+m.badge:'');
-        d.appendChild(im);d.appendChild(t);d.appendChild(s);d.onclick=()=>expandWeb(m.url,m.title);g.appendChild(d);
+        d.appendChild(im);d.appendChild(t);d.appendChild(s);d.onclick=()=>expandWeb(m.url,m.title,m);g.appendChild(d);
       });
     });
     if(!total)g.innerHTML='<p class="note">ไม่พบผลลัพธ์ ลองคำอื่น</p>';
@@ -1070,10 +1502,15 @@ function mkRow(el,items,cur,fn,allLabel){
   if(allLabel!==null)mk('','ทั้งหมด');
   items.forEach(v=>mk(v));
 }
+function setFilterState(id,values){
+  const el=document.getElementById(id);
+  if(el)el.textContent=values.filter(Boolean).join(' · ')||'ยังไม่กรอง';
+}
 function setH(k,v){HH[k]=v;HH.page=1;renderHRows();hitBrowse();}
 function renderHRows(){
   document.querySelectorAll('#sitetabs button').forEach(b=>b.classList.toggle('on',b.dataset.s===HH.cat&&!HH.genre));
   mkRow('hgenres',HIT_G,HH.genre,v=>setH('genre',v),null);
+  setFilterState('anime-filter-state',[HH.genre?HH.genre.replace(/-/g,' '):'ทุกประเภท']);
 }
 async function hitBrowse(page){
   const pg=page||1;
@@ -1088,7 +1525,7 @@ async function hitBrowse(page){
     (j.items||[]).forEach(m=>{
       const d=document.createElement('div');d.className='bcard';
       d.innerHTML='<img loading="lazy" src="'+m.cover+'"><div class="t">'+m.title+'</div><div class="s">'+(m.badge||m.src||'')+'</div>';
-      d.onclick=()=>expandWeb(m.url,m.title);g.appendChild(d);
+      d.onclick=()=>expandWeb(m.url,m.title,m);g.appendChild(d);
     });
     HH.page=pg;HH.total=Math.max(1,j.totalPages||1);
     drawPager('pg-hit',pg,HH.total,p=>{hitBrowse(p);g.scrollIntoView();});
@@ -1115,6 +1552,19 @@ function renderMRows(){
     document.getElementById('m14q').value=MV.k14q;
   }
   mkRow('msort',[['new','ล่าสุดก่อน'],['old','ปีเก่าไปใหม่']],MV.sort,v=>setM('sort',v),null);
+  const active=[MV.src==='037'?'037hd':'14kmovies'];
+  if(MV.src==='037'){
+    if(MV.genre)active.push(MV.genre);
+    if(MV.country)active.push(MV.country);
+    if(MV.year)active.push(MV.year);
+    if(MV.type)active.push(MV.type);
+  }else{
+    const category=K14_CATS.find(c=>c.href===MV.k14cat);
+    if(category)active.push(category.title);
+    if(MV.k14q)active.push('ค้นหา');
+  }
+  if(MV.sort==='old')active.push('ปีเก่าไปใหม่');
+  setFilterState('movie-filter-state',active);
 }
 function setMSrc(v){MV.src=v;MV.page=1;MV.k14cat='';MV.k14q='';MV.sort='new';renderMRows();movieBrowse();}
 function m14Search(q){const el=document.getElementById('m14q');MV.k14q=(typeof q==='string')?q.trim():(el?el.value.trim():'');if(el)el.value=MV.k14q;MV.page=1;movieBrowse();}
@@ -1146,12 +1596,13 @@ async function movieBrowse(page){
       items=j.items||[];total=Math.max(1,Math.ceil((j.total||items.length)/PER));
     }
     items=sortItems(items,MV.sort);
+    if(pg===1&&MV.src==='037'&&items.length)setHomeFeature(items[0]);
     g.innerHTML='';
     MV.page=pg;MV.total=total;
     items.forEach(m=>{
       const d=document.createElement('div');d.className='bcard';
       d.innerHTML='<img loading="lazy" src="'+m.cover+'"><div class="t">'+m.title+'</div><div class="s">'+(m.badge||'')+'</div>';
-      d.onclick=()=>expandWeb(m.url,m.title);g.appendChild(d);
+      d.onclick=()=>expandWeb(m.url,m.title,m);g.appendChild(d);
     });
     drawPager('pg-movie',pg,MV.total,p=>{movieBrowse(p);g.scrollIntoView();});
     if(!g.children.length)g.innerHTML='<p class="note">ไม่เจอ ลองเปลี่ยนตัวกรอง</p>';
@@ -1177,6 +1628,21 @@ function renderSRows(){
     document.querySelectorAll('#sdcats button').forEach((b,i)=>{b.textContent=[['ทั้งหมด'],['🔊 พากย์ไทย'],['💬 ซับไทย'],['🇰🇷 เกาหลี'],['🐉 จีน']][i][0];});
     mkRow('sdyears',YEARS.slice(0,11),SR.sdyear,v=>setS('sdyear',v),null);
   }
+  const active=[SR.src==='o37'?'037hd':SR.src==='myseries'?'MySeries':'seriesdet'];
+  if(SR.src==='o37'){
+    if(SR.genre)active.push(SR.genre);
+    if(SR.country)active.push(SR.country);
+    if(SR.year)active.push(SR.year);
+    if(SR.type)active.push(SR.type);
+  }else if(SR.src==='myseries'){
+    const category={latest:'ล่าสุด','thai-dubbed':'พากย์ไทย','sub-thai':'ซับไทย','korean-series':'เกาหลี','chinese-series':'จีน'}[SR.sdcat]||'ทั้งหมด';
+    active.push(category);
+    if(SR.sdyear)active.push(SR.sdyear);
+  }else{
+    const category=SDET_CATS.find(c=>c.href===SR.sdetcat);
+    if(category&&category.href!=='/')active.push(category.title);
+  }
+  setFilterState('series-filter-state',active);
 }
 /* ===== 🎬 14kmovies helper — ขุด m3u8 จากหนังในหนัง ===== */
 function k14M3u8(html){
@@ -1258,18 +1724,19 @@ async function seriesBrowse(page){
     items.forEach(m=>{
       const d=document.createElement('div');d.className='bcard';
       d.innerHTML='<img loading="lazy" src="'+m.cover+'"><div class="t">'+m.title+'</div><div class="s">'+(m.badge||m.src||'')+'</div>';
-      d.onclick=()=>expandSeries(m.url,m.title);g.appendChild(d);
+      d.onclick=()=>openSeriesCard(m);g.appendChild(d);
     });
     drawPager('pg-series',pg,SR.total,p=>{seriesBrowse(p);g.scrollIntoView();});
     if(!g.children.length)g.innerHTML='<p class="note">ไม่เจอ ลองเปลี่ยนตัวกรอง</p>';
   }catch(e){if(pg===1)g.innerHTML='<p class="note">โหลดไม่ได้: '+e.message.slice(0,80)+'</p>';}
 }
-async function expandSeries(url,title){
+async function expandSeries(url,title,metadata={}){
   const pendEp=PEND_EP,pendUrl=PEND_URL,pendLab=PEND_LABEL;PEND_EP=null;PEND_URL='';PEND_LABEL='';
-  const panel=document.getElementById('series-episodes');
-  panel.style.display='block';
-  panel.innerHTML='<h3>'+title+'</h3><p class="note">⏳ กำลังโหลดตอน...</p>';
-  panel.scrollIntoView();
+  const panel=showSelectionPanel('series-episodes');
+  const summary=buildSelectionSummary(title,metadata);
+  const loading=document.createElement('p');loading.className='note';loading.textContent='⏳ กำลังโหลดตอน...';
+  panel.replaceChildren(summary,loading);
+  focusSelectionPanel(panel);
   EPTITLE=title;SERIES_URL=url;ASC=true;
   const resume=items=>{
     if(pendEp==null&&!pendUrl)return false;
@@ -1280,9 +1747,11 @@ async function expandSeries(url,title){
   };
   const render=(items,note)=>{
     EP=items;
-    panel.innerHTML='<h3>'+title+' — '+items.length+' ตอน</h3><div class="eps"></div>'+(note?'<p class="note">'+note+'</p>':'');
-    const box=panel.querySelector('.eps');
-    items.forEach((e,i)=>{const b=document.createElement('button');b.textContent='EP.'+e.ep;
+    const heading=document.createElement('h3');heading.className='selection-episode-heading';heading.textContent='เลือกตอน · ทั้งหมด '+items.length+' ตอน';
+    const box=document.createElement('div');box.className='eps episode-picker';
+    panel.replaceChildren(summary,heading,box);
+    if(note){const notice=document.createElement('p');notice.className='note';notice.textContent=note;panel.appendChild(notice);}
+    items.forEach((e,i)=>{const b=document.createElement('button');b.textContent='EP.'+e.ep;b.setAttribute('aria-pressed','false');
       if(e.dup){b.classList.add('dup');b.title='ต้นทางให้ลิงก์ซ้ำกับ EP.'+e.dup;}
       b.onclick=()=>playEpIndex(i);box.appendChild(b);});
     resume(items);
@@ -1291,6 +1760,7 @@ async function expandSeries(url,title){
     // 037hd: หน้า watch เป็น JS app — เอาลิสต์ตอนจาก API โดยตรง
     const m37=url.match(/037hddd\.com\/watch\/series\/(\d+)/);
     if(m37){
+      if(!metadata.description&&!metadata.summary&&!metadata.overview)loadSelectionSynopsis(url,panel);
       const eps=JSON.parse(await pGet('https://037hddd.com/api/series/'+m37[1]+'/episodes'));
       if(!eps.length)throw new Error('empty');
       const dupOf=await o37DupMap(m37[1],eps);
@@ -1305,6 +1775,7 @@ async function expandSeries(url,title){
     // myseries: episode list on series page with links to /series/.../ep-N
     if(/myseriesz\.com\/series\//.test(url)){
       const html=await pGet(url);
+      updateSelectionSynopsis(panel,html);
       const eps=[];
       // Pattern: <a href="https://myseriesz.com/series/.../ep-1" ...>
       for(const m of html.matchAll(/<a[^>]*href="(https:\/\/myseriesz\.com\/series\/[^"]+\/ep-(\d+))"/g)){
@@ -1328,6 +1799,7 @@ async function expandSeries(url,title){
     // seriesdet: ปุ่มตอนอยู่ใน data-* (wmep-ep-btn) → ตัวเล่น dunseries → Google Drive
     if(/^https?:\/\/(www\.)?seriesdet\.com\//.test(url)){
       const sdhtml=await pGet(url),sdcps=[];
+      updateSelectionSynopsis(panel,sdhtml);
       for(const m of sdhtml.matchAll(/<button[^>]*class="wmep-ep-btn"[^>]*>/g)){
         const tag=m[0];
         const n=+(tag.match(/data-ep-num="(\d+)"/)||[0,0])[1];
@@ -1343,6 +1815,7 @@ async function expandSeries(url,title){
     }
     // fallback เดิม: ขูด href ที่มี episode/ep/ตอน (แก้ relative URL ให้เป็น absolute)
     const html=await pGet(url);
+    updateSelectionSynopsis(panel,html);
     const map={};
     [...html.matchAll(/href="([^"]*(?:episode|ep|ตอน)[^"]*)"/gi)].forEach(m=>{
       let abs=m[1];try{abs=new URL(m[1],url).href;}catch(e){return;}
@@ -1358,7 +1831,11 @@ async function expandSeries(url,title){
     render(list.map(n=>({ep:n,url:map[n]})));
   }catch(e){
     if(pendUrl){document.getElementById('u').value=pendUrl;setNow(pendLab||title,-1);resolve();}
-    else panel.innerHTML='<h3>'+title+'</h3><p class="note">โหลดไม่ได้ — <button onclick="document.getElementById(\'u\').value=\''+url+'\';resolve()">ดูเลย</button></p>';
+    else{
+      const notice=document.createElement('p');notice.className='note';notice.textContent='โหลดตอนไม่ได้: '+e.message.slice(0,100);
+      const play=document.createElement('button');play.textContent='▶ ดูเลย';play.onclick=()=>{document.getElementById('u').value=url;resolve();};
+      panel.replaceChildren(summary,notice,play);
+    }
   }
 }
 async function resolveHitVideo(pageUrl){
@@ -1384,6 +1861,56 @@ async function resolveHitVideo(pageUrl){
   throw new Error('no-hit');
 }
 const PANEL_LOADED={anime:true};
+const HOME_SHELVES=[
+  ['continue-mount','home-cont-mount','continue-panel-mount'],
+  ['moviebrowse','home-movie-mount','moviebrowse-mount'],
+  ['seriesbrowse','home-series-mount','seriesbrowse-mount'],
+  ['sitebrowse','home-anime-mount','sitebrowse-mount'],
+  ['fbfgrid','home-football-mount','fbfgrid-mount'],
+  ['fblgrid','home-live-mount','fblgrid-mount']
+];
+let HOME_LOADED=false,HOME_FEATURE_ITEM=null;
+function placeHomeShelves(home){
+  HOME_SHELVES.forEach(([id,homeHost,categoryHost])=>{
+    const item=document.getElementById(id),host=document.getElementById(home?homeHost:categoryHost);
+    if(item&&host&&item.parentElement!==host)host.appendChild(item);
+  });
+}
+function openCategory(p){
+  const btn=document.querySelector('#bigtabs button[data-p="'+p+'"]');
+  switchPanel(p,btn);
+}
+function loadHome(){
+  if(HOME_LOADED)return;
+  HOME_LOADED=true;
+  ['anime','movie','series','football','football-live'].forEach(p=>PANEL_LOADED[p]=true);
+  renderCont();
+  hitBrowse();movieBrowse();seriesBrowse();
+  fbfInit().then(()=>fbfBrowse('',1));
+  fblBrowse();
+}
+function setHomeFeature(m){
+  if(!m||!m.url||!m.title)return;
+  HOME_FEATURE_ITEM=m;
+  const art=document.getElementById('home-feature-art');
+  art.hidden=!m.cover;
+  art.onerror=()=>{art.hidden=true;};
+  if(m.cover)art.src=m.cover;
+  document.getElementById('home-feature-title').textContent=m.title;
+  document.getElementById('home-feature-meta').textContent=m.badge||m.src||'ภาพยนตร์แนะนำ';
+  document.getElementById('home-feature-kicker').textContent='FEATURED · MOVIE';
+  const rank=document.getElementById('home-feature-rank');
+  rank.hidden=!m.badge;
+  if(m.badge)rank.textContent='★ '+m.badge;
+}
+function openHomeFeature(){
+  if(!HOME_FEATURE_ITEM){openCategory('movie');return;}
+  openCategory('movie');
+  expandWeb(HOME_FEATURE_ITEM.url,HOME_FEATURE_ITEM.title,HOME_FEATURE_ITEM);
+}
+function openSeriesCard(item){
+  expandSeries(item.url,item.title,item);
+}
 const SRC_JUMP={'anime-hit':['anime','hit-latest'],'037HD':['series','o37'],'14K':['movie','k14'],'AnimePahe':['anime','hit-sub']};
 function jumpSource(n){
   const j=SRC_JUMP[n];
@@ -1394,16 +1921,22 @@ function jumpSource(n){
   document.getElementById('q').value=q;search();
 }
 function switchPanel(p,btn){
+  window.scrollTo({top:0,behavior:'smooth'});
   document.body.classList.remove('search-view');
-  if(p!=='series')document.getElementById('series-episodes').style.display='none';
+  hideSelectionPanels();
   document.querySelectorAll('#bigtabs button').forEach(b=>b.classList.remove('on'));
   if(btn)btn.classList.add('on');
+  document.getElementById('panel-home').style.display=p==='home'?'block':'none';
   document.getElementById('panel-anime').style.display=p==='anime'?'block':'none';
   document.getElementById('panel-movie').style.display=p==='movie'?'block':'none';
   document.getElementById('panel-series').style.display=p==='series'?'block':'none';
   document.getElementById('panel-football').style.display=p==='football'?'block':'none';
   document.getElementById('panel-football-live').style.display=p==='football-live'?'block':'none';
   document.getElementById('panel-cont').style.display=p==='cont'?'block':'none';
+  placeHomeShelves(p==='home');
+  if(p==='home'){loadHome();return;}
+  if(p==='football'&&FBF.items.length)fbfRender();
+  if(p==='football-live'&&FBL_LIST.length)fblRender();
   if(p==='cont'){renderCont();return;}
   if(!PANEL_LOADED[p]){
     PANEL_LOADED[p]=true;
@@ -1419,8 +1952,151 @@ function togglePlayer(){
   const collapsed=rail.classList.toggle('is-collapsed');
   btn.setAttribute('aria-expanded',String(!collapsed));
   btn.textContent=collapsed?'ขยาย':'ย่อ';
-  if(!collapsed)rail.scrollIntoView({behavior:'smooth',block:'start'});
 }
+function syncPlayerSizeControl(){
+  const stage=document.getElementById('watch-stage'),card=document.getElementById('player-card'),btn=document.getElementById('player-expand');
+  if(document.fullscreenElement!==card&&stage.classList.contains('is-expanded')) stage.classList.remove('is-expanded');
+  const expanded=document.fullscreenElement===card||stage.classList.contains('is-expanded');
+  btn.textContent=expanded?'⛶ ย่อ':'⛶ เต็มจอ';
+  btn.setAttribute('aria-label',expanded?'ย่อเครื่องเล่น':'ขยายเต็มจอ');
+  btn.title=expanded?'ย่อเครื่องเล่น':'ขยายเต็มจอ';
+}
+async function togglePlayerSize(){
+  const stage=document.getElementById('watch-stage'),card=document.getElementById('player-card');
+  const status=document.getElementById('player-status-mini');
+  if(stage.classList.contains('is-expanded')){
+    stage.classList.remove('is-expanded');
+    status.textContent=document.getElementById('playmode').textContent||'พร้อมดู';
+    syncPlayerSizeControl();return;
+  }
+  try{
+    if(document.fullscreenElement===card){
+      await document.exitFullscreen();
+      syncPlayerSizeControl();
+      return;
+    }
+    if(typeof card.requestFullscreen!=='function'){
+      stage.classList.add('is-expanded');
+      status.textContent='เต็มจอไม่รองรับ — เปิดโหมดขยายแทน';
+    }else{
+      await card.requestFullscreen();
+    }
+  }catch(error){
+    if(document.fullscreenElement!==card)stage.classList.add('is-expanded');
+    status.textContent='เปิดเต็มจอไม่ได้ — ขยายโหมดโรงภาพยนตร์แทน';
+  }
+  syncPlayerSizeControl();
+}
+document.addEventListener('fullscreenchange',()=>{
+  const stage=document.getElementById('watch-stage'),card=document.getElementById('player-card');
+  if(document.fullscreenElement!==card) stage.classList.remove('is-expanded');
+  syncPlayerSizeControl();
+});
+document.addEventListener('keydown',event=>{
+  if(event.key==='Escape'&&document.getElementById('watch-stage').classList.contains('is-expanded')){
+    event.preventDefault();
+    document.getElementById('watch-stage').classList.remove('is-expanded');
+    document.getElementById('player-status-mini').textContent=document.getElementById('playmode').textContent||'พร้อมดู';
+    syncPlayerSizeControl();
+  }
+},true);
+const REMOTE_CLICKABLE='[onclick],.card,.bcard,.fcard,.ccard,.src,.cstrip';
+function registerRemoteTarget(el){
+  if(!(el instanceof HTMLElement)||!el.matches(REMOTE_CLICKABLE)||el.matches('button,a,input,select,textarea,summary'))return;
+  el.tabIndex=0;el.dataset.remoteActivate='true';
+  if(!el.hasAttribute('role'))el.setAttribute('role',el.querySelector('button,a[href],input,select')?'group':'button');
+}
+function registerRemoteTargets(root=document){
+  if(root instanceof HTMLElement)registerRemoteTarget(root);
+  root.querySelectorAll?.(REMOTE_CLICKABLE).forEach(registerRemoteTarget);
+}
+registerRemoteTargets();
+new MutationObserver(records=>records.forEach(({addedNodes})=>addedNodes.forEach(node=>{
+  if(node instanceof HTMLElement)registerRemoteTargets(node);
+}))).observe(document.body,{childList:true,subtree:true});
+function remoteFocusables(){
+  return [...document.querySelectorAll('a[href],button:not(:disabled),input:not(:disabled):not([type=hidden]),select:not(:disabled),summary,video[controls],iframe,[data-remote-activate]')]
+    .filter(el=>el.tabIndex>=0&&el.getClientRects().length&&getComputedStyle(el).visibility!=='hidden');
+}
+function moveRemoteFocus(direction){
+  const active=document.activeElement;
+  if(active===document.body||active===document.documentElement){
+    const first=document.querySelector('#bigtabs button.on')||document.querySelector('#bigtabs button');
+    if(first){first.focus();first.scrollIntoView({block:'nearest',inline:'nearest'});return true;}
+    return false;
+  }
+  if(active.matches('input,textarea,select,video,iframe,[contenteditable=true]'))return false;
+  const from=active.getBoundingClientRect();
+  const vert=direction==='ArrowUp'||direction==='ArrowDown';
+  const fwd=direction==='ArrowRight'||direction==='ArrowDown';
+  // บน/ล่าง = ต้องทับแนวนอนเดียวกัน (คอลัมน์เดียวกัน), ซ้าย/ขวา = ต้องทับแนวตั้งเดียวกัน (แถวเดียวกัน)
+  const inBand=vert?(a,b)=>a.left<b.right-4&&b.left<a.right-4:(a,b)=>a.top<b.bottom-4&&b.top<a.bottom-4;
+  const occluded=el=>{const r=el.getBoundingClientRect(),top=document.elementFromPoint(r.left+r.width/2,r.top+r.height/2);return top&&!el.contains(top)&&!top.contains(el);};
+  let best=null,bestDist=Infinity;
+  // pass 1: เฉพาะธาตุที่อยู่แถว/คอลัมน์เดียวกัน เอาระยะขอบใกล้สุด — ทำให้เครื่องเล่น (กว้างเต็มแถว) ไม่ถูกข้าม
+  for(const el of remoteFocusables()){
+    if(el===active||el.contains(active)||active.contains(el))continue;
+    const r=el.getBoundingClientRect();
+    if(!inBand(from,r))continue;
+    const dist=vert?(fwd?r.top-from.bottom:from.top-r.bottom):(fwd?r.left-from.right:from.left-r.right);
+    if(dist<-12)continue;
+    if(occluded(el))continue;
+    if(dist<bestDist){best=el;bestDist=dist;}
+  }
+  // pass 2: fallback ให้คะแนนกึ่งกลางแบบเดิม (กรณีไม่มีธาตุทับแถว/คอลัมน์)
+  if(!best){
+    const fx=from.left+from.width/2,fy=from.top+from.height/2;
+    for(const el of remoteFocusables()){
+      if(el===active||el.contains(active)||active.contains(el))continue;
+      const r=el.getBoundingClientRect(),x=r.left+r.width/2,y=r.top+r.height/2;
+      const d=(vert?y-fy:x-fx)*(fwd?1:-1);
+      if(d<=4)continue;
+      if(occluded(el))continue;
+      const cross=vert?Math.abs(x-fx):Math.abs(y-fy);
+      const score=d+cross*1.4;
+      if(score<bestDist){best=el;bestDist=score;}
+    }
+  }
+  if(!best)return false;
+  // กำแพงเครื่องเล่น: เดินขึ้น/ลงแล้วห้ามข้าม #player-rail — ถ้าเป้าหมายอยู่ไกลกว่าเครื่องเล่น ให้หยุดในเครื่องเล่นเสมอ
+  if(vert){
+    const rail=document.getElementById('player-rail');
+    if(rail&&!rail.contains(best)&&!rail.contains(active)){
+      const rr=rail.getBoundingClientRect(),br=best.getBoundingClientRect();
+      const between=fwd?(rr.top>=from.bottom-24&&rr.bottom<=br.top+24):(rr.bottom<=from.top+24&&rr.top>=br.bottom-24);
+      if(rr.width>0&&between){
+        const fx=from.left+from.width/2,fy=from.top+from.height/2;
+        let pb=null,pd=Infinity;
+        for(const el of remoteFocusables()){
+          if(!rail.contains(el))continue;
+          const r=el.getBoundingClientRect(),x=r.left+r.width/2,y=r.top+r.height/2;
+          const d=Math.hypot(x-fx,y-fy);
+          if(d<pd){pb=el;pd=d;}
+        }
+        if(pb)best=pb;
+      }
+    }
+  }
+  best.focus();best.scrollIntoView({block:'nearest',inline:'nearest',behavior:'smooth'});return true;
+}
+const REMOTE_DIRECTIONS={ArrowLeft:'ArrowLeft',Left:'ArrowLeft',ArrowRight:'ArrowRight',Right:'ArrowRight',ArrowUp:'ArrowUp',Up:'ArrowUp',ArrowDown:'ArrowDown',Down:'ArrowDown'};
+document.addEventListener('keydown',event=>{
+  const target=event.target;
+  if(event.key==='Enter'||event.key===' '){
+    // OK/Enter บนวิดีโอ = เล่น/หยุด (Space มีพฤติกรรมเดียวกัน กันหน้าเลื่อน)
+    if(target instanceof HTMLVideoElement&&target.hasAttribute('controls')){event.preventDefault();if(target.paused)target.play();else target.pause();return;}
+    if(target instanceof HTMLElement&&target===document.activeElement&&target.dataset.remoteActivate){
+      event.preventDefault();target.click();
+    }
+    return;
+  }
+  if(event.key==='Select'&&target instanceof HTMLElement){event.preventDefault();target.click();return;}
+  const direction=REMOTE_DIRECTIONS[event.key];
+  if(!direction)return;
+  if(event.altKey||event.ctrlKey||event.metaKey)return;
+  document.documentElement.classList.add('tv-remote-mode');
+  if(moveRemoteFocus(direction))event.preventDefault();
+},true);
 const INFO_HOST=['tv.apple.com','primevideo.com','netflix.com','hotstar.com','disneyplus.com','wikipedia.org','imdb.com','facebook.com','instagram.com','twitter.com','x.com'];
 function isInfo(url){return INFO_HOST.some(h=>hostOf(url).endsWith(h));}
 function webLink(url,title){
@@ -1433,36 +2109,46 @@ function webLink(url,title){
   else w.insertBefore(a,w.firstChild);
   return a;
 }
-async function expandWeb(url,title){
+async function expandWeb(url,title,metadata={}){
   const yid=ytId(url);
   if(yid&&/youtube|youtu\.be/.test(url)){
+    hideSelectionPanels();
     document.getElementById('u').value=url;setNow(title,-1);playYT(yid);
-    document.getElementById('yt').scrollIntoView();return;
+    return;
   }
   EP=[];EPTITLE=title;SERIES_URL=url;
   document.getElementById('u').value=url;
   // หน้าซีรี่ส์ (037hd/seriesdet): ใช้ลิสต์ตอนแบบเดียวกับแผงบราวซ์
   if(isSeriesUrl(url)){
-    document.getElementById('webdetail').style.display='none';
-    expandSeries(url,title);return;
+    expandSeries(url,title,metadata);return;
   }
-  const d=document.getElementById('webdetail');d.style.display='block';
+  const d=showSelectionPanel('webdetail');
   document.getElementById('wdtitle').textContent=title;
-  document.getElementById('wdimg').src='';
+  const image=document.getElementById('wdimg');
+  image.hidden=!metadata.cover;
+  image.onerror=()=>{image.hidden=true;};
+  image.src=metadata.cover||'';
+  document.getElementById('wdmeta').textContent=[metadata.src,metadata.badge].filter(Boolean).join(' · ');
+  const summary=document.getElementById('wdsummary');
+  summary.textContent=metadata.description||metadata.summary||metadata.overview||'กำลังอ่านเรื่องย่อจากต้นทาง...';
   document.getElementById('wdcount').textContent='🔎 กำลังอ่านหน้าเว็บ...';
   document.getElementById('wdeps').innerHTML='';
   document.getElementById('wdsrc').onclick=()=>window.open(url,'_blank');
   if(isInfo(url)){
     document.getElementById('wdcount').textContent='ℹ️ หน้านี้เป็นเว็บทางการ/ข้อมูล — กด “เปิดต้นทาง” ดูโดยตรง';
+    if(!metadata.description&&!metadata.summary&&!metadata.overview)summary.textContent='รายละเอียดข้อมูลของเรื่อง';
     document.getElementById('wdeps').innerHTML='';
-    setNow(title,-1);return;
+    setNow(title,-1);focusSelectionPanel(d);return;
   }
-  d.scrollIntoView();
+  focusSelectionPanel(d);
   try{
     const html=await pGet(url);
     const doc=new DOMParser().parseFromString(html,'text/html');
     const og=doc.querySelector('meta[property="og:image"]');
-    if(og)document.getElementById('wdimg').src=og.content;
+    if(og&&!metadata.cover){image.src=og.content;image.hidden=false;}
+    const description=doc.querySelector('meta[property="og:description"],meta[name="description"],meta[name="twitter:description"]')?.content?.trim();
+    if(description&&!metadata.description&&!metadata.summary&&!metadata.overview)summary.textContent=description.slice(0,420);
+    else if(!description&&!metadata.description&&!metadata.summary&&!metadata.overview)summary.textContent='ต้นทางไม่มีเรื่องย่อ';
     const eps={};
     const base=url.replace(/\/+$/,'')+'/';
     const esc=base.replace(/[.*+?^${}()|[\]\\]/g,'\\$&');
@@ -1479,15 +2165,18 @@ async function expandWeb(url,title){
     EP=Object.keys(eps).map(Number).sort((a,b)=>a-b).map(n=>({ep:n,url:eps[n]}));
     ASC=true;renderWEps();
     document.getElementById('wdcount').textContent=EP.length?('พบ '+EP.length+' ตอน — กดเพื่อดูแบบคลีน'):'หน้านี้ไม่มีลิสต์ตอน กด “ดูเลย” เพื่อเปิดตอนนี้';
-  }catch(e){document.getElementById('wdcount').textContent='อ่านหน้าเว็บไม่ได้ กด “ดูเลย” เพื่อลองเปิดตรง';}
+  }catch(e){
+    document.getElementById('wdcount').textContent='อ่านหน้าเว็บไม่ได้ กด “ดูเลย” เพื่อลองเปิดตรง';
+    if(!metadata.description&&!metadata.summary&&!metadata.overview)summary.textContent='อ่านเรื่องย่อจากต้นทางไม่ได้';
+  }
   setNow(title,-1);
 }
 function renderWEps(){
   const list=ASC?EP:[...EP].reverse();
   document.getElementById('ordbtn2').textContent=ASC?'เรียง: เก่า → ใหม่':'เรียง: ใหม่ → เก่า';
   const box=document.getElementById('wdeps');box.innerHTML='';
-  list.forEach(e=>{const b=document.createElement('button');b.textContent='EP.'+e.ep;
-    b.onclick=()=>{[...box.children].forEach(x=>x.classList.remove('cur'));b.classList.add('cur');
+  list.forEach(e=>{const b=document.createElement('button');b.textContent='EP.'+e.ep;b.setAttribute('aria-pressed','false');
+    b.onclick=()=>{highlightEp(box,e.ep);
       document.getElementById('u').value=e.url;setNow(EPTITLE+' — EP.'+e.ep,EP.indexOf(e));resolve();};
     box.appendChild(b);});
 }
@@ -1498,16 +2187,16 @@ async function loadEps(seriesUrl){
   const t=html.match(/<title>([^<]+)<\/title>/);
   EPTITLE=t?t[1].split('|')[0].trim():seriesUrl;
   EP=Object.keys(eps).map(Number).sort((a,b)=>a-b).map(n=>({ep:n,url:eps[n]}));
-  document.getElementById('epsec').style.display='block';
+  showSelectionPanel('epsec');
   document.getElementById('eptitle').textContent='📺 '+EPTITLE;
   document.getElementById('epcount').textContent='ทั้งหมด '+EP.length+' ตอน';
-  renderEps();document.getElementById('epsec').scrollIntoView();
+  renderEps();focusSelectionPanel(document.getElementById('epsec'));
 }
 function renderEps(){
   const list=ASC?EP:[...EP].reverse();
   document.getElementById('ordbtn').textContent=ASC?'เรียง: เก่า → ใหม่':'เรียง: ใหม่ → เก่า';
   const box=document.getElementById('eps');box.innerHTML='';
-  list.forEach(e=>{const b=document.createElement('button');b.textContent='EP.'+e.ep;b.onclick=()=>playEp(e,EP.indexOf(e));box.appendChild(b);});
+  list.forEach(e=>{const b=document.createElement('button');b.textContent='EP.'+e.ep;b.setAttribute('aria-pressed','false');b.onclick=()=>playEp(e,EP.indexOf(e));box.appendChild(b);});
 }
 document.getElementById('q').addEventListener('keydown',e=>{if(e.key==='Enter')search()});
 document.getElementById('u').addEventListener('keydown',e=>{if(e.key==='Enter')resolve()});
@@ -1579,12 +2268,13 @@ function fbfMore(){fbfBrowse(undefined,FBF.page+1);}
 function fbfRender(){
   const g=document.getElementById('fbfgrid');g.innerHTML='';
   if(!FBF.items.length){g.innerHTML='<p class="note">ไม่พบแมตช์ — ลองกด "โหลดย้อนหลังอีก" หรือเปลี่ยนทีม</p>';return;}
-  FBF.items.forEach(m=>{
+  const items=document.getElementById('home-football-mount').contains(g)?FBF.items.slice(0,6):FBF.items;
+  items.forEach(m=>{
     const d=document.createElement('div');d.className='fcard';
     const img=m.cover||m.logo||'';
     d.innerHTML=(img?'<img loading="lazy" src="'+fbfEsc(img)+'" onerror="this.style.display=\'none\'">':'')+
       '<div class="t">'+fbfEsc(m.title)+'</div><div class="s">'+fbfEsc([m.league,m.score,m.date].filter(Boolean).join(' • '))+'</div>';
-    d.onclick=()=>fbfOpen(m);g.appendChild(d);
+    d.onclick=()=>{if(document.getElementById('home-football-mount').contains(d))openCategory('football');fbfOpen(m);};g.appendChild(d);
   });
 }
 async function fbfOpen(m){
@@ -1613,8 +2303,7 @@ function fbfPlay(s){
   document.getElementById('u').value=FBF.item.url;
   setNow(FBF.item.title+' — '+s.label,-1);
   setLoading('⏳ กำลังโหลดสตรีม...');
-  window.scrollTo({top:0,behavior:'smooth'});
-  play(s.url,'',()=>setLoading('✖ สตรีมนี้ใช้ไม่ได้ ลองเซิร์ฟเวอร์อื่น'),false,{keyToken:FBF.item.keyToken});
+  play(s.url,'',()=>showPlayerError('สตรีมนี้ใช้ไม่ได้ ลองเซิร์ฟเวอร์อื่น'),false,{keyToken:FBF.item.keyToken});
 }
 function fbfSearch(q){
   const el=document.getElementById('fbfq');
@@ -1671,11 +2360,12 @@ function fblRenderLeagues(items){
 }
 function fblRender(){
   const g=document.getElementById('fblgrid');g.innerHTML='';
-  FBL_LIST.forEach(m=>{
+  const items=document.getElementById('home-live-mount').contains(g)?FBL_LIST.slice(0,6):FBL_LIST;
+  items.forEach(m=>{
     const d=document.createElement('div');d.className='fcard';
     const stateBadge=m.state==='LIVE'?'<span style="color:#ff4444;font-weight:bold">🔴 LIVE</span>':(m.state==='UPCOMING'?'<span style="color:#ffaa00">⏰ '+fmtTime(m.time)+'</span>':'<span style="color:#888">✅ จบ</span>');
     d.innerHTML='<img loading="lazy" src="'+fblEsc(m.cover)+'"><div class="t">'+fblEsc(m.homeTeam)+' vs '+fblEsc(m.awayTeam)+'</div><div class="s">'+fblEsc(m.league)+' • '+stateBadge+'</div>';
-    d.onclick=()=>fblOpen(m);g.appendChild(d);
+    d.onclick=()=>{if(document.getElementById('home-live-mount').contains(d))openCategory('football-live');fblOpen(m);};g.appendChild(d);
   });
   if(!FBL_LIST.length)g.innerHTML='<p class="note">ไม่มีแมตช์ในขณะนี้</p>';
 }
@@ -1729,10 +2419,39 @@ function fblPlay(c,tried){
       const i=FBL_CH.indexOf(next);
       if(btns[i]){btns[i].classList.add('cur');btns[i].scrollIntoView({block:'nearest'});}
       fblPlay(next,tried);
-    }else{setLoading('');setMode('✖ สตรีมทุกช่องใช้ไม่ได้');}
+    }else{setLoading('');showPlayerError('สตรีมทุกช่องใช้ไม่ได้');}
   };
   play(src,ref,onFail,!isLb);
 }
-renderHRows();hitBrowse();
-renderMRows();renderSRows();
-</script></body></html>
+renderHRows();renderMRows();renderSRows();
+switchPanel('home',document.querySelector('#bigtabs button[data-p=home]'));
+</script><style id="local-redesign-draft">
+/* Local UX/UI redesign draft — keep unpublished until review */
+:root{--accent:#ff7a45;--accent-soft:#ffb08d;--border:#332b2a;--surface:#151316;--raised:#211c1d}
+body{background:radial-gradient(ellipse at 50% -10%,#21130e 0%,#08070a 42%);}
+.site-header{position:sticky;top:0;background:#0d0b0ce8;box-shadow:0 8px 26px #0005}
+.brand{min-width:145px}.brand-subtitle{color:#c7b8b1}
+#bigtabs button{color:#aaa3a8}#bigtabs button.on{background:#ff7a451c;color:#fff;box-shadow:inset 0 -3px 0 var(--accent)}
+.home-feature{min-height:220px;max-height:360px;aspect-ratio:16/9;border-color:#60402f;box-shadow:0 18px 50px #0007}
+.home-feature-copy{width:min(54%,560px);padding-left:clamp(28px,5vw,72px)}
+.home-feature h1{max-width:500px;font-size:clamp(30px,3.2vw,46px);line-height:1.08}
+.home-shelf-grid{gap:30px 34px}
+.home-shelf-head{margin-bottom:14px}.home-shelf-head h2{font-size:20px}
+.home-rail .bgrid,.home-rail .fbgrid,.home-rail .cgrid{gap:14px;padding-bottom:10px}
+.home-rail .bcard{flex-basis:100px}.home-rail .bcard .t{font-size:13px;line-height:1.35}
+.home-rail .bcard,.home-rail .fcard,.home-rail .ccard{border-color:#30282a;box-shadow:0 5px 16px #0004}
+.home-rail .bcard:hover,.home-rail .fcard:hover,.home-rail .ccard:hover{transform:translateY(-4px);box-shadow:0 12px 24px #0007}
+.home-shelf-wide#home-continue-shelf{padding:16px 18px;border:1px dashed #4d3b35;border-radius:14px;background:#100d0e}
+#home-continue-shelf .home-shelf-head{margin-bottom:4px}
+#home-continue-shelf .note{padding:8px 0 2px}
+.player-card{border-color:#70442e;box-shadow:0 18px 50px #0009}
+#watch-stage{margin-bottom:20px}
+.player-heading h2{font-size:18px}.player-status-mini{color:var(--accent-soft)}
+.selection-episode-heading{font-size:16px;padding-top:4px;border-top:1px solid var(--border)}
+.episode-picker{background:#100e10;border:1px solid #2e282b;border-radius:12px}
+.card,.bcard,.fcard,.ccard{border-radius:14px}
+.card .t,.bcard .t,.fcard .t{line-height:1.4}
+@media (min-width:1000px){.browse-panels{max-width:1380px;margin-inline:auto}.search-results{max-width:1380px}}
+@media (max-width:700px){.home-feature{min-height:135px}.home-shelf-wide#home-continue-shelf{padding:12px}.home-rail .bcard{flex-basis:90px}.home-shelf-head h2{font-size:17px}}
+@media (max-width:700px){#watch-stage{margin-bottom:14px}}
+</style></body></html>

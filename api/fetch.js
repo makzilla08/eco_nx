@@ -43,7 +43,7 @@ export default async function handler(req, res) {
     fwdBody = typeof req.body === 'string' ? req.body : JSON.stringify(req.body || {});
   }
   try {
-    const baseHeaders = { ...fwdHeaders, ...(referer ? { Referer: referer } : {}) };
+    const baseHeaders = { ...fwdHeaders, ...(referer ? { Referer: referer } : {}), ...(isPost ? { 'Origin': new URL(target).origin } : {}) };
     if (isPost) {
       const ctl = new AbortController();
       const to = setTimeout(() => ctl.abort(), 8000);

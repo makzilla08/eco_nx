@@ -59,32 +59,10 @@ async function fetchHtml(url, ms) {
   }
 }
 
-// ดึงตรงจากต้นทางก่อน (เร็ว/สะอาด) แล้วค่อย fallback ไป proxy สาธารณะ
-async function fetchDirect(url, ms) {
-  const ctl = new AbortController();
-  const to = setTimeout(() => ctl.abort(), ms || 10000);
-  try {
-    const r = await fetch(url, { signal: ctl.signal, redirect: 'follow', headers: { 'User-Agent': UA, 'Accept': 'text/html,*/*', 'Accept-Language': 'th-TH,th;q=0.9,en;q=0.8' } });
-    if (!r.ok) throw new Error('http ' + r.status);
-    return await r.text();
-  } finally { clearTimeout(to); }
-}
-async function fetchK14(url) {
-  try { return await fetchDirect(url, 12000); }
-  catch { return await fetchHtml(url, 12000); }
-}
-async function fetchMySeries(url) {
-  try { return await fetchDirect(url, 15000); }
-  catch { return await fetchHtml(url, 15000); }
-}
-async function fetchAnimeTh(url) {
-  try { return await fetchDirect(url, 15000); }
-  catch { return await fetchHtml(url, 15000); }
-}
-async function fetchAnimeDee(url) {
-  try { return await fetchDirect(url, 15000); }
-  catch { return await fetchHtml(url, 15000); }
-}
+function fetchK14(url) { return fetchHtml(url, 12000); }
+function fetchMySeries(url) { return fetchHtml(url, 6000); }
+function fetchAnimeTh(url) { return fetchHtml(url, 15000); }
+function fetchAnimeDee(url) { return fetchHtml(url, 15000); }
 
 function parseHit(html, base) {
   const out = [], seen = new Set();
