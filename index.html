@@ -1976,6 +1976,8 @@ document.addEventListener('fullscreenchange',()=>{
   syncPlayerSizeControl();
 });
 document.addEventListener('keydown',event=>{
+  // Synthetic keys (the Android wrapper re-dispatches the remote as untrusted events) are the shell's job; acting on them here would double every action.
+  if(!event.isTrusted)return;
   if(event.key==='Escape'&&document.getElementById('watch-stage').classList.contains('is-expanded')){
     event.preventDefault();
     document.getElementById('watch-stage').classList.remove('is-expanded');
@@ -2065,6 +2067,10 @@ function moveRemoteFocus(direction){
 }
 const REMOTE_DIRECTIONS={ArrowLeft:'ArrowLeft',Left:'ArrowLeft',ArrowRight:'ArrowRight',Right:'ArrowRight',ArrowUp:'ArrowUp',Up:'ArrowUp',ArrowDown:'ArrowDown',Down:'ArrowDown'};
 document.addEventListener('keydown',event=>{
+  // The Android TV wrapper converts each remote press into ONE synthetic (untrusted) keydown and
+  // moves focus itself; if we also moved focus on untrusted keys, one press would skip two boxes
+  // and OK would click twice. Real browsers send trusted keys, which we keep handling here.
+  if(!event.isTrusted)return;
   const target=event.target;
   if(event.key==='Enter'||event.key===' '){
     // OK/Enter บนวิดีโอ = เล่น/หยุด (Space มีพฤติกรรมเดียวกัน กันหน้าเลื่อน)
