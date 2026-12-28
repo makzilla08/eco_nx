@@ -55,11 +55,11 @@ select{padding:8px;border-radius:8px;border:1px solid #333;background:#161c28;co
 .cx{position:absolute;top:6px;right:6px;padding:2px 8px;font-size:12px;background:#222}
 h3{margin:18px 0 4px}footer{font-size:12px;margin:24px 0;text-align:center;color:#5a6778}
 
-:root{color-scheme:dark;--canvas:#0b100e;--surface:#121a16;--raised:#1b2620;--border:#2a3930;--text:#f2f5ef;--muted:#a3b1a7;--leaf:#b8f36b;--leaf-ink:#17210f;--live:#ff6b62;--upcoming:#f3c969;--complete:#88cda2}
+:root{color-scheme:dark;--canvas:#0e0e10;--surface:#16161a;--raised:#202026;--border:#32323c;--text:#f4f4f6;--muted:#a6a6b3;--leaf:#ff7a1a;--leaf-ink:#1a0b00;--live:#ff6b62;--upcoming:#f3c969;--complete:#ff9c54}
 body{max-width:none;margin:0;padding:24px;background:var(--canvas);color:var(--text);line-height:1.5}
 button,input,select{font:inherit}
 button{min-height:44px;background:var(--leaf);color:var(--leaf-ink);font-weight:650;transition:background .15s ease,border-color .15s ease}
-button:hover{background:#c9fa8d}
+button:hover{background:#ff9447}
 button:focus-visible,input:focus-visible,select:focus-visible,a:focus-visible,summary:focus-visible{outline:2px solid var(--leaf);outline-offset:2px}
 button.ghost{background:var(--raised);color:var(--text);border:1px solid var(--border)}
 button.ghost:hover{border-color:var(--leaf)}
@@ -131,7 +131,7 @@ button.ghost:hover{border-color:var(--leaf)}
 .eps button{min-height:42px;background:var(--raised);color:var(--text);border:1px solid var(--border)}
 .eps button:hover{border-color:var(--leaf)}
 .eps button.cur{background:var(--leaf);color:var(--leaf-ink);border-color:var(--leaf);font-weight:700}
-.bcard.selected,.card.selected{border-color:var(--leaf)!important;box-shadow:0 0 0 2px rgba(154,230,111,.28)}
+.bcard.selected,.card.selected{border-color:var(--leaf)!important;box-shadow:0 0 0 2px rgba(255,122,26,.28)}
 .inline-drawer{grid-column:1/-1;background:var(--raised);border:1px solid var(--leaf);border-radius:12px;padding:14px;margin:4px 0;scroll-margin-top:16px}
 .eps button.dup{background:#332b18;color:var(--upcoming);border-color:#806b37}
 .eps button:disabled,.pager button:disabled{opacity:.42}
@@ -188,27 +188,23 @@ footer{color:#819187}
   .frow input[type=text]{flex:1;min-width:140px!important;width:auto}
   .pager{flex-wrap:wrap}
 }
+.compact-topbar{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;background:var(--surface);border:1px solid var(--border);border-bottom:2px solid var(--leaf);border-radius:14px;padding:10px 14px;margin:0 0 14px}
+.brand-logo{font-size:18px;font-weight:800;letter-spacing:.02em;color:var(--text);white-space:nowrap;margin-right:4px}
+.brand-logo span{color:var(--leaf)}
+.compact-topbar #bigtabs{margin:0;flex:1;min-width:0;gap:6px}
+.compact-topbar #bigtabs button{padding:8px 12px;font-size:13px;min-height:38px}
+.compact-search{display:flex;align-items:center;gap:6px;flex:0 0 auto;min-width:220px;max-width:320px;width:100%}
+.compact-search input[type=text]{flex:1;width:auto;min-width:0;padding:8px 10px;font-size:13px;border-radius:10px}
+.compact-search button{padding:8px 12px;font-size:13px;min-height:38px;white-space:nowrap}
+@media(max-width:959px){
+  .compact-search{max-width:none}
+}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{scroll-behavior:auto!important;transition:none!important}}
 </style></head>
 <body>
 <div class="app-shell">
-<header class="hero" id="app-header">
-<h1>⚡ NX</h1>
-<p>ค้นหาซีรี่ส์ + อนิเมะจากเว็บฟรีทั่วเน็ต แล้วดูแบบไร้โฆษณาในที่เดียว</p>
-<div class="row header-search">
-<input type="text" id="q" placeholder="🔍 ค้นหาชื่อเรื่องหรือคลิป YouTube..." aria-label="ค้นหาชื่อเรื่องหรือคลิป YouTube">
-<button onclick="search()">ค้นหา</button>
-</div>
-<div class="row direct-input">
-<label for="u">วางลิงก์ตรง</label>
-<input type="text" id="u" placeholder="วาง URL เพื่อเปิดในเครื่องเล่น" aria-label="วางลิงก์ตรง">
-<button onclick="resolve()">ดูแบบคลีน</button>
-</div>
-<p id="resolve-error" class="note" role="alert" aria-live="polite"></p>
-<div class="srcs"><span class="note">แหล่งเบื้องหลัง:</span><span class="src" style="cursor:pointer" onclick="jumpSource('anime-hit')">anime-hit</span><span class="src" style="cursor:pointer" onclick="jumpSource('037HD')">037HD</span><span class="src" style="cursor:pointer" onclick="jumpSource('14K')">14K</span><span class="src" style="cursor:pointer" onclick="jumpSource('AnimePahe')">AnimePahe</span><span class="src" style="cursor:pointer" onclick="jumpSource('YouTube')">YouTube</span><span class="src" style="cursor:pointer" onclick="jumpSource('+ทั่วเน็ต')">+ทั่วเน็ต</span></div>
-<div class="cstrip" id="contstrip" onclick="contTop()" title="เปิดดูต่อ"></div>
-</header>
-<h2 class="nav-heading">📚 เลือกดูจากฐานข้อมูล</h2>
+<div class="compact-topbar" id="app-header">
+<div class="brand-logo">Eco-<span>Nx</span></div>
 <div class="tabs" id="bigtabs">
 <button data-p="anime" class="on" onclick="switchPanel('anime',this)">🎌 อนิเมะ</button>
 <button data-p="movie" onclick="switchPanel('movie',this)">🎬 หนัง</button>
@@ -216,6 +212,16 @@ footer{color:#819187}
 <button data-p="football" onclick="switchPanel('football',this)">⚽ ดูบอลย้อนหลัง</button>
 <button data-p="football-live" onclick="switchPanel('football-live',this)">📡 ดูบอลสด</button>
 <button data-p="cont" onclick="switchPanel('cont',this)" id="tabcont">⏱ ดูต่อ</button>
+</div>
+<div class="compact-search">
+<input type="text" id="q" placeholder="🔍 ค้นหาเรื่อง..." aria-label="ค้นหาชื่อเรื่องหรือคลิป YouTube">
+<button onclick="search()">ค้นหา</button>
+</div>
+</div>
+<div style="display:none" aria-hidden="true">
+<input type="text" id="u">
+<p id="resolve-error" class="note" role="alert" aria-live="polite"></p>
+<div class="cstrip" id="contstrip" onclick="contTop()"></div>
 </div>
 <main class="workspace" id="workspace">
 <div class="discovery-column">
