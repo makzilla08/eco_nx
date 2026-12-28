@@ -1,5 +1,35 @@
 # eco_nx — Project Memory
 
+## 2026-12-29 — 🚫 แหล่งอนิเมะไร้โฆษณา: ถอด anime-th + anime-dee เล่น m3u8 ตรงผ่าน worker
+- **ผู้ใช้แจ้ง**: เพิ่มแหล่ง anime ใหม่แล้วติดโฆษณา → สั่ง "ใช้เฉพาะแหล่งที่ไม่มีโฆษณา"
+- **พิสูจน์ต้นทางโฆษณา (anime-th, ทุกเซิร์ฟเวอร์)**:
+  - เซิร์ฟเวอร์ "หลัก" (`base.js` sampler) ฝัง pre-roll video ad 2 ตัว (ufazeed → cutt.ly, hydra888 → googles.video)
+  - ทุก server ลงท้ายที่ marimo player → **สคริปต์ popunder** (blockadsnot/opnofuzrclmth/irqavfrmdmv) + abysscdn ตั้ง `advertising:{popup:{urls:[decafeligiblyhad.com]},playClicks:2}` = popup ตอนกดเล่น
+  - แกะ m3u8 ตรงไม่ได้ (stream เข้ารหัส worker-based) → **ถอดออกทั้งแหล่ง**: index.html (ปุ่ม/athtabs/setAnimeSrc/playAnimeThEpisode/isSeriesUrl/expandSeries) + api/sites.js (SOURCES/pickParser/parseAnimeTh/fetchAnimeTh/allow map/parser map)
+- **anime-dee (ไม่มีโฆษณา) — แกะ m3u8 มาเล่นใน player เรา**:
+  - หน้า watch มี `data-miru-src="https://team-xoxo.live/player2/{ID}"` → m3u8 = `https://team-xoxo.live/video/{ID}/index_full.json/master.m3u8` (**สร้างจาก ID ได้เลย ไม่ต้องดึงหน้า player**)
+  - กับดัก 2 อย่าง: (1) **Vercel → team-xoxo 502** (Cloudflare บล็อก egress Vercel) (2) m3u8/segment **403 ถ้า Referer ไม่ใช่ team-xoxo.live** → เล่นตรงจากเบราว์เซอร์ไม่ได้
+  - แก้: `play(m3u8, 'https://team-xoxo.live/', onFail→iframe fallback, forceProxy=true)` ผ่าน nx-hls worker (ตั้ง Referer + rewrite playlist ครบทุกชั้น) — iframe fallback ปลอดภัยเพราะหน้า player2 ไม่มี ad script (Clappr ล้วน)
+- **ทดสอบ live (Playwright + /usr/bin/google-chrome, `tmp-ads-free-test.mjs`)**: แหล่งเหลือ ["hit-anime","anime-dee"] · 20 การ์ด · EP1-8 · เล่นใน `<video>` เรา (640×360 auto, t=3.1s, iframe ไม่ถูกใช้) · **ad requests 0** (grep cutt.ly/decafeligiblyhad/blockadsnot/googlesyndication/cdend/googles.video/histats/yandex) · pageErrors 0 · smoke:live PASS · hit-anime ยังเล่น 1920×1080 (`tmp-hit-check.mjs`)
+- **Deploy**: `vercel deploy --prod --yes` (READY) — commit `baefd6c` + fix รอบสองยังไม่ push (gh token หมดอายุ, device flow รอ user กดอนุมัติ)
+- **สถานะ deploy ที่ live ล่าสุด**: ธีมส้ม (leaf #ff7a1a) + fairyanime ถูกแทนด้วย anime-dee แล้วตาม commit f0b6bba/c320aad ของ 28 ธ.ค.
+
+## 2026-12-28 — ⏪ ย้อนกลับเวอร์ชันเว็บก่อนแก้รีโมต & Deploy ขึ้น Live — `77899a6`
+- **เหตุผล**: ย้อนกลับ `index.html` ไปเวอร์ชันธีมน้ำเงินเดิม (`#12233a`, `#1f6feb`) ที่ไม่มีปัญหารีโมต ตามที่ทดสอบไว้บน `localhost:8099` (`node serve.js`)
+- **ดำเนินการ**:
+  - Commit `77899a6` (`revert(ui): restore pre-redesign index.html without remote focus issue`) เฉพาะ `index.html` (`+162 / -871`)
+  - Push ขึ้น `origin/master` (`cc10505..77899a6`)
+  - Deploy ขึ้น Vercel production (`vercel --prod --yes`) → Ready ใน 13s, alias `https://econx-three.vercel.app`
+- **ตรวจสอบ**: `curl https://econx-three.vercel.app/` ได้ `http_code=200` และยืนยันเสิร์ฟธีม `#12233a` / `#1f6feb`
+
+## 2026-12-27 — 📺 แก้รีโมตทีวี "กดแล้วข้ามช่อง" (ต้นเหตุฝั่งเว็บ) — `cc10505`
+- **อาการ**: ในแอป EcoNx บนทีวี กดรีโมต 1 ครั้งโฟกัสขยับ 2 ช่อง (ข้ามช่อง) + OK โดน click ซ้ำ
+- **ต้นเหตุ (พิสูจน์ด้วย Playwright)**: handler รีโมตฝั่งเว็บ (`moveRemoteFocus`, เขียนใหม่ช่วง 22–24 ธ.ค.) เป็น **capture listener** (`…,'keydown',…,true)`) และไม่เช็ค `isTrusted` — แอป wrapper ยิง synthetic keydown (`bubbles:false, isTrusted:false`) เข้ามา 1 ครั้งต่อกด แล้ว `TV_NAV_JS` ของแอปก็ขยับอีกที → capture ของ document จับ synthetic ได้เสมอ (bubbles ไม่เกี่ยวกับ capture phase) ทำให้ **เว็บขยับรอบแรก + แอปขยับรอบสอง** · กับดักเดิม v1.6 ของ wrapper ("bubbles:false ไม่ถึง document listener") ใช้ได้เฉพาะเมื่อเว็บลงทะเบียนแบบ bubble phase — เว็บสลับมาใช้ capture แล้วจึงชน
+- **แก้ (`cc10505`)**: เติม `if(!event.isTrusted)return;` ที่ head ของ document keydown listener ทั้ง 2 จุด (รีโมต ~บรรทัด 2087 + Escape/stage ~1998) — synthetic (isTrusted=false) ให้แอปจัดการอย่างเดียว, รีโมตจริงบนเบราว์เซอร์ (TVBro/Chrome) เป็น trusted → เว็บยังนำทางเอง · **ห้าม**ใส่ guard ที่ listener ระดับ input (#q/#u บรรทัด 2205-2206) เพราะแอปพึ่ง Enter ผ่าน listener ของธาตุเอง
+- **ทดสอบ**: local (`:8099`) + live — synthetic ArrowRight → โฟกัสคงที่ · synthetic Enter → ไม่เปิดแผง · trusted ไล่ขวา 4 ครั้ง = การ์ดถัดไปทีละใบ (idx 0→1→2→3→4), ลง/ขึ้นไม่เด้งช่องค้นหา · `npm run smoke` PASS (502 football-full = proxy local ไม่เกี่ยว) · live ตรวจด้วย `node tmp-remote-double.mjs https://econx-three.vercel.app/`
+- **ฝั่งแอป (EcoNx) ไม่ต้องแก้/ไม่ต้อง build APK ใหม่** — แก้เว็บอย่างเดียวจบ
+- **ค้างเดิม**: งาน home-feature rotation (stash แล้วคืนแล้ว) ยัง uncommitted รอผู้ใช้อนุมัติ + test scripts ใหม่ `tmp-remote-double.mjs` / `tmp-remote-seq.mjs`
+
 ## 2026-12-21 — 🎬 Player-first UI (ทำ local รอผู้ใช้อนุมัติ)
 - **ทิศทางจากผู้ใช้**: อ้างอิงแนวเลย์เอาต์บริการสตรีมมิง WeTV / iQIYI / Bilibili ให้เครื่องเล่นเป็นจุดหลักและคงอยู่ด้านบนระหว่างเลื่อน; โปสเตอร์แนะนำเป็นหน้าว่าง/idle state ของเครื่องเล่นเดียวกัน ไม่แยกแบนเนอร์; รายการและตัวเลือกเนื้อหาอยู่ด้านล่างและเลื่อนเปลี่ยนได้
 - **ลดความรก**: พับตัวกรองแหล่ง/ประเภท/ประเทศ/ปี/เสียงใน Movies และ Series ไว้ใน `<details>` ที่เลือกเปิดใช้เมื่อจำเป็น; Anime ซ่อนตัวกรองประเภทในลักษณะเดียวกัน พร้อมข้อความสรุปค่าที่เลือก

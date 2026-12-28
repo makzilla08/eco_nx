@@ -17,8 +17,6 @@ const SOURCES = {
   'myseries-thai-sub': 'https://myseriesz.com/category/sub-thai',
   'myseries-korean': 'https://myseriesz.com/category/korean-series',
   'myseries-chinese': 'https://myseriesz.com/category/chinese-series',
-  'anime-th-dub': 'https://anime-th.com/category/%E0%B8%9E%E0%B8%B2%E0%B8%81%E0%B8%A2%E0%B9%8C%E0%B9%84%E0%B8%97%E0%B8%A2/',
-  'anime-th-sub': 'https://anime-th.com/category/%E0%B8%8B%E0%B8%B1%E0%B8%9A%E0%B9%84%E0%B8%97%E0%B8%A2/',
   'anime-dee-dub': 'https://anime-dee.com/lang/thai/',
   'anime-dee-sub': 'https://anime-dee.com/lang/subthai/',
   'anime-dee-chinese': 'https://anime-dee.com/category/chinese/'
@@ -61,7 +59,6 @@ async function fetchHtml(url, ms) {
 
 function fetchK14(url) { return fetchHtml(url, 12000); }
 function fetchMySeries(url) { return fetchHtml(url, 6000); }
-function fetchAnimeTh(url) { return fetchHtml(url, 15000); }
 function fetchAnimeDee(url) { return fetchHtml(url, 15000); }
 
 function parseHit(html, base) {
@@ -199,7 +196,6 @@ function pickParser(source) {
   if (source.startsWith('m285-')) return parseM285;
   if (source.startsWith('o37-')) return parseO37;
   if (source.startsWith('myseries-')) return parseMySeries;
-  if (source.startsWith('anime-th-')) return parseAnimeTh;
   if (source.startsWith('anime-dee-')) return parseAnimeDee;
   return parseHit;
 }
@@ -247,21 +243,6 @@ function parseMySeries(html, base) {
       else if (/ซับไทย\s*EP:/.test(cardHtml)) badge = 'ซับไทย';
       out.push({ url, title, cover: img, badge, src: 'myseries' });
     }
-  }
-  return out;
-}
-
-function parseAnimeTh(html, base, source) {
-  const out = [], seen = new Set();
-  for (const m of html.matchAll(/<a[^>]*href="([^"]+\/anime\/[^"]+)"[^>]*>[\s\S]*?<img[^>]*(?:src|data-src)="([^"]+)"[^>]*alt="([^"]*)"/g)) {
-    const url = absUrl(m[1], base);
-    if (!url || seen.has(url)) continue;
-    seen.add(url);
-    const img = absUrl(m[2], base);
-    const title = decodeEnt(m[3]).trim();
-    const isDub = source && source.includes('dub');
-    const badge = isDub ? 'พากย์ไทย' : 'ซับไทย';
-    out.push({ url, title, cover: img, badge, src: 'anime-th' });
   }
   return out;
 }
@@ -401,11 +382,11 @@ export default async function handler(req, res) {
   }
   if (custom) {
     // custom URL browse — only our allowlisted hosts
-    const allow = { 'hit-anime.com': parseHit, '037hddd.com': parseO37, 'hd.movie285.com': parseM285, '14kmovies.com': parse14K, 'myseriesz.com': parseMySeries, 'seriesdet.com': parseSeriesdet, 'anime-th.com': parseAnimeTh, 'anime-dee.com': parseAnimeDee };
+    const allow = { 'hit-anime.com': parseHit, '037hddd.com': parseO37, 'hd.movie285.com': parseM285, '14kmovies.com': parse14K, 'myseriesz.com': parseMySeries, 'seriesdet.com': parseSeriesdet, 'anime-dee.com': parseAnimeDee };
     let u;
     try { u = new URL(custom); } catch { return res.status(400).json({ error: 'bad url' }); }
     const host = u.hostname.replace(/^www\./, '');
-    const fn = allow[host] && (parser ? { hit: parseHit, o37: parseO37, m285: parseM285, k14: parse14K, myseries: parseMySeries, seriesdet: parseSeriesdet, 'anime-th': parseAnimeTh, 'anime-dee': parseAnimeDee }[parser] : allow[host]);
+    const fn = allow[host] && (parser ? { hit: parseHit, o37: parseO37, m285: parseM285, k14: parse14K, myseries: parseMySeries, seriesdet: parseSeriesdet, 'anime-dee': parseAnimeDee }[parser] : allow[host]);
     if (!fn) return res.status(403).json({ error: 'host not allowed' });
     try {
       const pg = Math.max(1, +page || 1);
@@ -438,7 +419,6 @@ export default async function handler(req, res) {
   try {
     let fetcher = fetchHtml;
     if (source.startsWith('myseries-')) fetcher = fetchMySeries;
-    else if (source.startsWith('anime-th-')) fetcher = fetchAnimeTh;
     else if (source.startsWith('anime-dee-')) fetcher = fetchAnimeDee;
     const html = await fetcher(url);
     const items = pickParser(source)(html, base, source);

@@ -230,7 +230,6 @@ footer{color:#819187}
 <h3>🎌 อนิเมะ</h3>
 <div class="frow"><span class="flabel">แหล่ง:</span><span id="asrc">
 <button class="on" onclick="setAnimeSrc('hit',this)">hit-anime</button>
-<button onclick="setAnimeSrc('ath',this)">anime-th</button>
 <button onclick="setAnimeSrc('adee',this)">anime-dee</button>
 </span></div>
 <div class="tabs" id="sitetabs">
@@ -241,10 +240,6 @@ footer{color:#819187}
 <button data-s="hit-movie" onclick="setH('cat','hit-movie',this)">🎬 เดอะมูฟวี่</button>
 <button data-s="hit-onair" onclick="setH('cat','hit-onair',this)">📡 กำลังฉาย</button>
 <button data-s="hit-finished" onclick="setH('cat','hit-finished',this)">✅ จบแล้ว</button>
-</div>
-<div class="tabs" id="athtabs" style="display:none">
-<button data-s="anime-th-sub" class="on" onclick="setH('cat','anime-th-sub',this)">💬 ซับไทย</button>
-<button data-s="anime-th-dub" onclick="setH('cat','anime-th-dub',this)">🔊 พากย์ไทย</button>
 </div>
 <div class="tabs" id="adeetabs" style="display:none">
 <button data-s="anime-dee-sub" class="on" onclick="setH('cat','anime-dee-sub',this)">💬 ซับไทย</button>
@@ -750,9 +745,8 @@ function setAnimeSrc(src,btn){
   document.querySelectorAll('#asrc button').forEach(b=>b.classList.remove('on'));
   if(btn)btn.classList.add('on');
   document.getElementById('sitetabs').style.display=src==='hit'?'flex':'none';
-  document.getElementById('athtabs').style.display=src==='ath'?'flex':'none';
   document.getElementById('adeetabs').style.display=src==='adee'?'flex':'none';
-  const defCat=src==='ath'?'anime-th-sub':src==='adee'?'anime-dee-sub':'hit-latest';
+  const defCat=src==='adee'?'anime-dee-sub':'hit-latest';
   HH.genre='';
   setH('cat',defCat);
 }
@@ -768,20 +762,6 @@ function showEmbedStream(streamUrl,label,idx){
   const pr=document.getElementById('player-rail');if(pr)pr.classList.add('has-item');
   f.scrollIntoView({behavior:'smooth',block:'nearest'});
 }
-async function playAnimeThEpisode(epUrl,title,epNum,idx){
-  const m=epUrl.match(/\/watch\/([^./]+)\.html/i);
-  if(!m){alert('ไม่พบรหัสตอน');return;}
-  const label=title+' — EP.'+epNum;
-  setLoading('กำลังโหลด '+label+' ...');
-  try{
-    const baseJs=await pGet('https://anime-th.com/base/'+m[1]+'/');
-    const host=(baseJs.match(/webmainapp\s*=\s*['"]([^'"]+)['"]/)||[])[1]||'https://streaming.tonytonychopper.com/';
-    const path=(baseJs.match(/["'](playback\/[fv]\/[^"']+)["']/)||[])[1];
-    if(!path)throw new Error('ไม่พบลิงก์สตรีมจากต้นทาง');
-    showEmbedStream(host.replace(/\/?$/,'/')+path,label,idx);
-  }catch(e){alert('เล่นไม่ได้: '+e.message);setNow(label,idx);}
-  finally{setLoading('');}
-}
 async function playAnimeDeeEpisode(epUrl,title,epNum,idx){
   const label=title+' — EP.'+epNum;
   setLoading('กำลังโหลด '+label+' ...');
@@ -789,7 +769,17 @@ async function playAnimeDeeEpisode(epUrl,title,epNum,idx){
     const html=await pGet(epUrl);
     const m=html.match(/data-miru-src="(https?:\/\/[^"]+)"/i)||html.match(/<iframe[^>]*src="(https?:\/\/[^"]+(?:player|embed)[^"]*)"/i);
     if(!m)throw new Error('ไม่พบลิงก์สตรีมจากต้นทาง');
-    showEmbedStream(m[1],label,idx);
+    const emb=m[1];
+    // team-xoxo player: m3u8 สร้างตรงจาก ID ได้ (player page เขียน url แบบ escape + ฝั่ง Vercel โดนบล็อก)
+    // ต้องเล่นผ่าน worker ตั้ง Referer team-xoxo.live เท่านั้น (ตรง = 403) — ใน player เราเอง ไม่มีโฆษณา
+    const idm=emb.match(/team-xoxo\.live\/player2\/([A-Za-z0-9]+)/);
+    if(idm){
+      setNow(label,idx);
+      play('https://team-xoxo.live/video/'+idm[1]+'/index_full.json/master.m3u8','https://team-xoxo.live/',
+        ()=>{setLoading('');showEmbedStream(emb,label,idx);},true);
+      return;
+    }
+    showEmbedStream(emb,label,idx); // ผู้เล่นอื่น: iframe (หน้า player ของต้นทางนี้ไม่มีสคริปต์โฆษณา)
   }catch(e){alert('เล่นไม่ได้: '+e.message);setNow(label,idx);}
   finally{setLoading('');}
 }
@@ -799,7 +789,6 @@ function isSeriesUrl(url){
     const u=new URL(url);
     if(u.hostname==='seriesdet.com'&&u.pathname.length>1)return true;
     if(/^hit-anime\.com$/.test(u.hostname)&&u.pathname.length>1&&!/^\/(video|category|air|genres|page)\//.test(u.pathname))return true;
-    if(/^(www\.)?anime-th\.com$/.test(u.hostname)&&/^\/anime\//.test(u.pathname))return true;
     if(/^(www\.)?anime-dee\.com$/.test(u.hostname)&&u.pathname.length>1&&!/^\/(lang|category|tag|page|watch)\//.test(u.pathname))return true;
     return false;
   }catch(e){return false;}
@@ -1144,7 +1133,7 @@ function mkRow(el,items,cur,fn,allLabel){
 }
 function setH(k,v){HH[k]=v;HH.page=1;renderHRows();hitBrowse();}
 function renderHRows(){
-  document.querySelectorAll('#sitetabs button,#athtabs button,#adeetabs button').forEach(b=>b.classList.toggle('on',b.dataset.s===HH.cat&&!HH.genre));
+  document.querySelectorAll('#sitetabs button,#adeetabs button').forEach(b=>b.classList.toggle('on',b.dataset.s===HH.cat&&!HH.genre));
   mkRow('hgenres',HIT_G,HH.genre,v=>setH('genre',v),null);
 }
 async function hitBrowse(page){
@@ -1398,24 +1387,6 @@ async function expandSeries(url,title,cardEl){
           play:()=>resolveO37Episode(m37[1],e.id,e.ep_number,title,i,dupOf[e.ep_number]||0)})),
         dupN?('⚠ ต้นทาง 037hd ให้ไฟล์ซ้ำ '+dupN+' ตอน — ตอนที่ขึ้น ⚠ จะเล่นไฟล์ของ EP.ต้นทาง (ยังไม่มีไฟล์จริงในระบบต้นทาง)'):''
       );
-      return;
-    }
-    // anime-th: episode links <a href="https://anime-th.com/watch/*.html">...ตอนที่ N...</a>
-    if(/anime-th\.com\//.test(url)){
-      const html=await pGet(url);
-      const eps=[],seen=new Set();
-      for(const m of html.matchAll(/<a[^>]*href="(https?:\/\/(?:www\.)?anime-th\.com\/watch\/[^"]+\.html)"[^>]*>([\s\S]*?)<\/a>/gi)){
-        const epUrl=m[1];
-        if(seen.has(epUrl))continue;
-        seen.add(epUrl);
-        const txt=m[2].replace(/<[^>]+>/g,' ');
-        const nm=txt.match(/ตอน(?:ที่)?\s*(\d+)/i);
-        const epNum=nm?+nm[1]:eps.length+1;
-        if(!eps.some(e=>e.ep===epNum))eps.push({ep:epNum,url:epUrl,ref:url});
-      }
-      if(!eps.length){panel.innerHTML='<h3>'+title+'</h3><p class="note">⚠ เรื่องนี้ยังไม่มีตอนที่ต้นทาง (anime-th.com)</p>';return;}
-      eps.sort((a,b)=>a.ep-b.ep);
-      render(eps.map((e,i)=>({...e,play:()=>playAnimeThEpisode(e.url,title,e.ep,i)})));
       return;
     }
     // anime-dee: episode links <a href="https://anime-dee.com/watch/...-episode-N-...">
