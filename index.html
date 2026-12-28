@@ -230,7 +230,8 @@ footer{color:#819187}
 <h3>🎌 อนิเมะ</h3>
 <div class="frow"><span class="flabel">แหล่ง:</span><span id="asrc">
 <button class="on" onclick="setAnimeSrc('hit',this)">hit-anime</button>
-<button onclick="setAnimeSrc('fairy',this)">fairyanime</button>
+<button onclick="setAnimeSrc('ath',this)">anime-th</button>
+<button onclick="setAnimeSrc('adee',this)">anime-dee</button>
 </span></div>
 <div class="tabs" id="sitetabs">
 <button data-s="hit-latest" class="on" onclick="setH('cat','hit-latest',this)">🆕 อัพเดท</button>
@@ -241,11 +242,14 @@ footer{color:#819187}
 <button data-s="hit-onair" onclick="setH('cat','hit-onair',this)">📡 กำลังฉาย</button>
 <button data-s="hit-finished" onclick="setH('cat','hit-finished',this)">✅ จบแล้ว</button>
 </div>
-<div class="tabs" id="fairytabs" style="display:none">
-<button data-s="fairy-latest" class="on" onclick="setH('cat','fairy-latest',this)">🆕 อัพเดท</button>
-<button data-s="fairy-sub" onclick="setH('cat','fairy-sub',this)">💬 ซับไทย</button>
-<button data-s="fairy-dub" onclick="setH('cat','fairy-dub',this)">🔊 พากย์ไทย</button>
-<button data-s="fairy-top" onclick="setH('cat','fairy-top',this)">⭐ ยอดนิยม</button>
+<div class="tabs" id="athtabs" style="display:none">
+<button data-s="anime-th-sub" class="on" onclick="setH('cat','anime-th-sub',this)">💬 ซับไทย</button>
+<button data-s="anime-th-dub" onclick="setH('cat','anime-th-dub',this)">🔊 พากย์ไทย</button>
+</div>
+<div class="tabs" id="adeetabs" style="display:none">
+<button data-s="anime-dee-sub" class="on" onclick="setH('cat','anime-dee-sub',this)">💬 ซับไทย</button>
+<button data-s="anime-dee-dub" onclick="setH('cat','anime-dee-dub',this)">🔊 พากย์ไทย</button>
+<button data-s="anime-dee-chinese" onclick="setH('cat','anime-dee-chinese',this)">🐉 จีน</button>
 </div>
 <div class="frow"><span class="flabel">ประเภท:</span><span id="hgenres"></span></div>
 <div class="bgrid" id="sitebrowse"></div>
@@ -745,37 +749,49 @@ async function resolveO37Episode(seriesId,epDbId,epNum,title,idx,dupOfEp){
 function setAnimeSrc(src,btn){
   document.querySelectorAll('#asrc button').forEach(b=>b.classList.remove('on'));
   if(btn)btn.classList.add('on');
-  const isFairy=src==='fairy';
-  document.getElementById('sitetabs').style.display=isFairy?'none':'flex';
-  document.getElementById('fairytabs').style.display=isFairy?'flex':'none';
-  const def=document.querySelector(isFairy?'#fairytabs button[data-s="fairy-latest"]':'#sitetabs button[data-s="hit-latest"]');
-  if(def)setH('cat',isFairy?'fairy-latest':'hit-latest',def);
+  document.getElementById('sitetabs').style.display=src==='hit'?'flex':'none';
+  document.getElementById('athtabs').style.display=src==='ath'?'flex':'none';
+  document.getElementById('adeetabs').style.display=src==='adee'?'flex':'none';
+  const defCat=src==='ath'?'anime-th-sub':src==='adee'?'anime-dee-sub':'hit-latest';
+  HH.genre='';
+  setH('cat',defCat);
 }
-async function playFairyEpisode(epUrl,title,epNum,idx){
+function showEmbedStream(streamUrl,label,idx){
+  const v=document.getElementById('v');
+  v.style.setProperty('display','none','important');
+  v.pause();try{v.removeAttribute('src');v.load();}catch(e){}
+  if(window._hls){try{window._hls.destroy();}catch(e){}window._hls=null;}
+  const f=document.getElementById('yt');
+  f.style.setProperty('display','block','important');
+  f.src=streamUrl;
+  setNow(label,idx);
+  const pr=document.getElementById('player-rail');if(pr)pr.classList.add('has-item');
+  f.scrollIntoView({behavior:'smooth',block:'nearest'});
+}
+async function playAnimeThEpisode(epUrl,title,epNum,idx){
   const m=epUrl.match(/\/watch\/([^./]+)\.html/i);
   if(!m){alert('ไม่พบรหัสตอน');return;}
   const label=title+' — EP.'+epNum;
   setLoading('กำลังโหลด '+label+' ...');
   try{
-    const baseJs=await pGet('https://fairyanime.net/base/'+m[1]+'/');
+    const baseJs=await pGet('https://anime-th.com/base/'+m[1]+'/');
     const host=(baseJs.match(/webmainapp\s*=\s*['"]([^'"]+)['"]/)||[])[1]||'https://streaming.tonytonychopper.com/';
     const path=(baseJs.match(/["'](playback\/[fv]\/[^"']+)["']/)||[])[1];
     if(!path)throw new Error('ไม่พบลิงก์สตรีมจากต้นทาง');
-    const streamUrl=host.replace(/\/?$/,'/')+path;
-    const v=document.getElementById('v');
-    v.style.setProperty('display','none','important');
-    v.pause();try{v.removeAttribute('src');v.load();}catch(e){}
-    if(window._hls){try{window._hls.destroy();}catch(e){}window._hls=null;}
-    const f=document.getElementById('yt');
-    f.style.setProperty('display','block','important');
-    f.src=streamUrl;
-    setNow(label,idx);
-    const pr=document.getElementById('player-rail');if(pr)pr.classList.add('has-item');
-    f.scrollIntoView({behavior:'smooth',block:'nearest'});
-  }catch(e){
-    alert('เล่นไม่ได้: '+e.message);
-    setNow(label,idx);
-  }finally{setLoading('');}
+    showEmbedStream(host.replace(/\/?$/,'/')+path,label,idx);
+  }catch(e){alert('เล่นไม่ได้: '+e.message);setNow(label,idx);}
+  finally{setLoading('');}
+}
+async function playAnimeDeeEpisode(epUrl,title,epNum,idx){
+  const label=title+' — EP.'+epNum;
+  setLoading('กำลังโหลด '+label+' ...');
+  try{
+    const html=await pGet(epUrl);
+    const m=html.match(/data-miru-src="(https?:\/\/[^"]+)"/i)||html.match(/<iframe[^>]*src="(https?:\/\/[^"]+(?:player|embed)[^"]*)"/i);
+    if(!m)throw new Error('ไม่พบลิงก์สตรีมจากต้นทาง');
+    showEmbedStream(m[1],label,idx);
+  }catch(e){alert('เล่นไม่ได้: '+e.message);setNow(label,idx);}
+  finally{setLoading('');}
 }
 function isSeriesUrl(url){
   if(/037hddd\.com\/watch\/series\/\d+/.test(url))return true;
@@ -783,7 +799,8 @@ function isSeriesUrl(url){
     const u=new URL(url);
     if(u.hostname==='seriesdet.com'&&u.pathname.length>1)return true;
     if(/^hit-anime\.com$/.test(u.hostname)&&u.pathname.length>1&&!/^\/(video|category|air|genres|page)\//.test(u.pathname))return true;
-    if(/^(www\.)?fairyanime\.net$/.test(u.hostname)&&u.pathname.length>1&&!/^\/(category|tag|page|scoretop)\//.test(u.pathname))return true;
+    if(/^(www\.)?anime-th\.com$/.test(u.hostname)&&/^\/anime\//.test(u.pathname))return true;
+    if(/^(www\.)?anime-dee\.com$/.test(u.hostname)&&u.pathname.length>1&&!/^\/(lang|category|tag|page|watch)\//.test(u.pathname))return true;
     return false;
   }catch(e){return false;}
 }
@@ -1127,7 +1144,7 @@ function mkRow(el,items,cur,fn,allLabel){
 }
 function setH(k,v){HH[k]=v;HH.page=1;renderHRows();hitBrowse();}
 function renderHRows(){
-  document.querySelectorAll('#sitetabs button,#fairytabs button').forEach(b=>b.classList.toggle('on',b.dataset.s===HH.cat&&!HH.genre));
+  document.querySelectorAll('#sitetabs button,#athtabs button,#adeetabs button').forEach(b=>b.classList.toggle('on',b.dataset.s===HH.cat&&!HH.genre));
   mkRow('hgenres',HIT_G,HH.genre,v=>setH('genre',v),null);
 }
 async function hitBrowse(page){
@@ -1383,11 +1400,11 @@ async function expandSeries(url,title,cardEl){
       );
       return;
     }
-    // fairyanime: episode links <a href="https://fairyanime.net/watch/*.html">...ตอนที่ N...</a>
-    if(/fairyanime\.net\//.test(url)){
+    // anime-th: episode links <a href="https://anime-th.com/watch/*.html">...ตอนที่ N...</a>
+    if(/anime-th\.com\//.test(url)){
       const html=await pGet(url);
       const eps=[],seen=new Set();
-      for(const m of html.matchAll(/<a[^>]*href="(https?:\/\/(?:www\.)?fairyanime\.net\/watch\/[^"]+\.html)"[^>]*>([\s\S]*?)<\/a>/gi)){
+      for(const m of html.matchAll(/<a[^>]*href="(https?:\/\/(?:www\.)?anime-th\.com\/watch\/[^"]+\.html)"[^>]*>([\s\S]*?)<\/a>/gi)){
         const epUrl=m[1];
         if(seen.has(epUrl))continue;
         seen.add(epUrl);
@@ -1396,13 +1413,27 @@ async function expandSeries(url,title,cardEl){
         const epNum=nm?+nm[1]:eps.length+1;
         if(!eps.some(e=>e.ep===epNum))eps.push({ep:epNum,url:epUrl,ref:url});
       }
-      if(!eps.length){
-        panel.innerHTML='<h3>'+title+'</h3><p class="note">⚠ เรื่องนี้ยังไม่มีตอนที่ต้นทาง (fairyanime.net)</p>';
-        return;
-      }
+      if(!eps.length){panel.innerHTML='<h3>'+title+'</h3><p class="note">⚠ เรื่องนี้ยังไม่มีตอนที่ต้นทาง (anime-th.com)</p>';return;}
       eps.sort((a,b)=>a.ep-b.ep);
-      const items=eps.map((e,i)=>({...e,play:()=>playFairyEpisode(e.url,title,e.ep,i)}));
-      render(items);
+      render(eps.map((e,i)=>({...e,play:()=>playAnimeThEpisode(e.url,title,e.ep,i)})));
+      return;
+    }
+    // anime-dee: episode links <a href="https://anime-dee.com/watch/...-episode-N-...">
+    if(/anime-dee\.com\//.test(url)){
+      const html=await pGet(url);
+      const eps=[],seen=new Set();
+      for(const m of html.matchAll(/<a[^>]*href="(https?:\/\/(?:www\.)?anime-dee\.com\/watch\/[^"]+)"[^>]*>([\s\S]*?)<\/a>/gi)){
+        const epUrl=m[1];
+        if(seen.has(epUrl))continue;
+        seen.add(epUrl);
+        const em=epUrl.match(/episode-(\d+)/i);
+        const nm=m[2].replace(/<[^>]+>/g,' ').match(/ตอน(?:ที่)?\s*(\d+)/i);
+        const epNum=em?+em[1]:(nm?+nm[1]:0);
+        if(epNum&&!eps.some(e=>e.ep===epNum))eps.push({ep:epNum,url:epUrl,ref:url});
+      }
+      if(!eps.length){panel.innerHTML='<h3>'+title+'</h3><p class="note">⚠ เรื่องนี้ยังไม่มีตอนที่ต้นทาง (anime-dee.com)</p>';return;}
+      eps.sort((a,b)=>a.ep-b.ep);
+      render(eps.map((e,i)=>({...e,play:()=>playAnimeDeeEpisode(e.url,title,e.ep,i)})));
       return;
     }
     // myseries: episode list on series page with links to /series/.../ep-N
