@@ -128,8 +128,11 @@ button.ghost:hover{border-color:var(--leaf)}
 .fcard .s{color:var(--muted)}
 .frow button{min-height:38px}
 .frow{line-height:1.6}
-.eps button{min-height:42px}
-.eps button.cur{background:var(--leaf);color:var(--leaf-ink)}
+.eps button{min-height:42px;background:var(--raised);color:var(--text);border:1px solid var(--border)}
+.eps button:hover{border-color:var(--leaf)}
+.eps button.cur{background:var(--leaf);color:var(--leaf-ink);border-color:var(--leaf);font-weight:700}
+.bcard.selected,.card.selected{border-color:var(--leaf)!important;box-shadow:0 0 0 2px rgba(154,230,111,.28)}
+.inline-drawer{grid-column:1/-1;background:var(--raised);border:1px solid var(--leaf);border-radius:12px;padding:14px;margin:4px 0;scroll-margin-top:16px}
 .eps button.dup{background:#332b18;color:var(--upcoming);border-color:#806b37}
 .eps button:disabled,.pager button:disabled{opacity:.42}
 #dupwarn{background:#332b18;border-color:#806b37;color:var(--upcoming)}
@@ -324,11 +327,6 @@ footer{color:#819187}
 <div class="row"><button class="ghost" onclick="toggleOrder()" id="ordbtn2">เรียง: เก่า → ใหม่</button></div>
 <div id="wdeps" class="eps"></div>
 </div>
-<div id="epsec" style="display:none">
-<h3 id="eptitle"></h3>
-<div class="row"><button class="ghost" onclick="toggleOrder()" id="ordbtn">เรียง: เก่า → ใหม่</button><span class="note" id="epcount"></span></div>
-<div id="eps" class="eps"></div>
-</div>
  </section>
 </div>
 <aside class="player-rail" id="player-rail">
@@ -360,6 +358,11 @@ footer{color:#819187}
 <div class="row" id="directbox" style="display:none">
 <span class="note" id="directurl" style="flex:1;overflow:hidden;text-overflow:ellipsis;white-space:nowrap"></span>
 <button class="ghost" onclick="copyDirect()">📋 ก็อปลิงก์</button>
+</div>
+<div id="epsec" style="display:none;margin-top:12px;padding-top:12px;border-top:1px solid var(--border)">
+<h3 id="eptitle" style="margin:0 0 8px;font-size:15px"></h3>
+<div class="row"><button class="ghost" onclick="toggleOrder()" id="ordbtn">เรียง: เก่า → ใหม่</button><span class="note" id="epcount"></span></div>
+<div id="eps" class="eps"></div>
 </div>
 </div>
 </section>
@@ -1088,7 +1091,7 @@ async function hitBrowse(page){
     (j.items||[]).forEach(m=>{
       const d=document.createElement('div');d.className='bcard';
       d.innerHTML='<img loading="lazy" src="'+m.cover+'"><div class="t">'+m.title+'</div><div class="s">'+(m.badge||m.src||'')+'</div>';
-      d.onclick=()=>expandWeb(m.url,m.title);g.appendChild(d);
+      d.onclick=()=>expandWeb(m.url,m.title,d);g.appendChild(d);
     });
     HH.page=pg;HH.total=Math.max(1,j.totalPages||1);
     drawPager('pg-hit',pg,HH.total,p=>{hitBrowse(p);g.scrollIntoView();});
@@ -1151,7 +1154,7 @@ async function movieBrowse(page){
     items.forEach(m=>{
       const d=document.createElement('div');d.className='bcard';
       d.innerHTML='<img loading="lazy" src="'+m.cover+'"><div class="t">'+m.title+'</div><div class="s">'+(m.badge||'')+'</div>';
-      d.onclick=()=>expandWeb(m.url,m.title);g.appendChild(d);
+      d.onclick=()=>expandWeb(m.url,m.title,d);g.appendChild(d);
     });
     drawPager('pg-movie',pg,MV.total,p=>{movieBrowse(p);g.scrollIntoView();});
     if(!g.children.length)g.innerHTML='<p class="note">ไม่เจอ ลองเปลี่ยนตัวกรอง</p>';
@@ -1258,18 +1261,34 @@ async function seriesBrowse(page){
     items.forEach(m=>{
       const d=document.createElement('div');d.className='bcard';
       d.innerHTML='<img loading="lazy" src="'+m.cover+'"><div class="t">'+m.title+'</div><div class="s">'+(m.badge||m.src||'')+'</div>';
-      d.onclick=()=>expandSeries(m.url,m.title);g.appendChild(d);
+      d.onclick=()=>expandSeries(m.url,m.title,d);g.appendChild(d);
     });
     drawPager('pg-series',pg,SR.total,p=>{seriesBrowse(p);g.scrollIntoView();});
     if(!g.children.length)g.innerHTML='<p class="note">ไม่เจอ ลองเปลี่ยนตัวกรอง</p>';
   }catch(e){if(pg===1)g.innerHTML='<p class="note">โหลดไม่ได้: '+e.message.slice(0,80)+'</p>';}
 }
-async function expandSeries(url,title){
+function placeInlineDrawer(el,cardEl){
+  if(!el)return;
+  document.querySelectorAll('.bcard.selected,.card.selected').forEach(x=>x.classList.remove('selected'));
+  if(!cardEl||!cardEl.parentElement){el.classList.remove('inline-drawer');return;}
+  cardEl.classList.add('selected');
+  el.classList.add('inline-drawer');
+  const rowTop=cardEl.offsetTop;
+  let anchor=cardEl;
+  for(let next=cardEl.nextElementSibling;next;next=next.nextElementSibling){
+    if(next===el||next.classList.contains('inline-drawer'))continue;
+    if(next.offsetTop>rowTop+4)break;
+    anchor=next;
+  }
+  anchor.after(el);
+}
+async function expandSeries(url,title,cardEl){
   const pendEp=PEND_EP,pendUrl=PEND_URL,pendLab=PEND_LABEL;PEND_EP=null;PEND_URL='';PEND_LABEL='';
   const panel=document.getElementById('series-episodes');
   panel.style.display='block';
+  placeInlineDrawer(panel,cardEl);
   panel.innerHTML='<h3>'+title+'</h3><p class="note">⏳ กำลังโหลดตอน...</p>';
-  panel.scrollIntoView();
+  panel.scrollIntoView({behavior:'smooth',block:'nearest'});
   EPTITLE=title;SERIES_URL=url;ASC=true;
   const resume=items=>{
     if(pendEp==null&&!pendUrl)return false;
@@ -1433,7 +1452,7 @@ function webLink(url,title){
   else w.insertBefore(a,w.firstChild);
   return a;
 }
-async function expandWeb(url,title){
+async function expandWeb(url,title,cardEl){
   const yid=ytId(url);
   if(yid&&/youtube|youtu\.be/.test(url)){
     document.getElementById('u').value=url;setNow(title,-1);playYT(yid);
@@ -1444,9 +1463,10 @@ async function expandWeb(url,title){
   // หน้าซีรี่ส์ (037hd/seriesdet): ใช้ลิสต์ตอนแบบเดียวกับแผงบราวซ์
   if(isSeriesUrl(url)){
     document.getElementById('webdetail').style.display='none';
-    expandSeries(url,title);return;
+    expandSeries(url,title,cardEl);return;
   }
   const d=document.getElementById('webdetail');d.style.display='block';
+  placeInlineDrawer(d,cardEl);
   document.getElementById('wdtitle').textContent=title;
   document.getElementById('wdimg').src='';
   document.getElementById('wdcount').textContent='🔎 กำลังอ่านหน้าเว็บ...';
