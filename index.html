@@ -1077,7 +1077,7 @@ async function siteSearch(q){
         const im=document.createElement('img');im.loading='lazy';im.src=m.cover||'';
         const t=document.createElement('div');t.textContent=m.title;
         const s=document.createElement('div');s.className='badge';s.textContent='⬢ '+gr.site+(m.badge?' • '+m.badge:'');
-        d.appendChild(im);d.appendChild(t);d.appendChild(s);d.onclick=()=>expandWeb(m.url,m.title);g.appendChild(d);
+        d.appendChild(im);d.appendChild(t);d.appendChild(s);d.onclick=()=>expandWeb(m.url,m.title,d);g.appendChild(d);
       });
     });
     if(!total)g.innerHTML='<p class="note">ไม่พบผลลัพธ์ ลองคำอื่น</p>';
@@ -1338,7 +1338,14 @@ function parkDrawers(){
 function placeInlineDrawer(el,cardEl){
   if(!el)return;
   document.querySelectorAll('.bcard.selected,.card.selected').forEach(x=>x.classList.remove('selected'));
-  if(!cardEl||!cardEl.parentElement){el.classList.remove('inline-drawer');return;}
+  if(!cardEl||!cardEl.parentElement){
+    el.classList.remove('inline-drawer');
+    const host=document.body.classList.contains('search-view')
+      ?document.getElementById('search-results')
+      :document.getElementById('browse-panels');
+    if(host&&el.parentElement!==host)host.appendChild(el);
+    return;
+  }
   cardEl.classList.add('selected');
   el.classList.add('inline-drawer');
   const rowTop=cardEl.offsetTop;
@@ -1372,7 +1379,11 @@ async function expandSeries(url,title,cardEl){
     items.forEach((e,i)=>{const b=document.createElement('button');b.textContent='EP.'+e.ep;
       if(e.dup){b.classList.add('dup');b.title='ต้นทางให้ลิงก์ซ้ำกับ EP.'+e.dup;}
       b.onclick=()=>playEpIndex(i);box.appendChild(b);});
-    resume(items);
+    const resumed=resume(items);
+    if(!resumed){
+      const first=box.querySelector('button');
+      if(first){first.focus();first.scrollIntoView({block:'nearest',inline:'nearest'});}
+    }
   };
   try{
     // 037hd: หน้า watch เป็น JS app — เอาลิสต์ตอนจาก API โดยตรง
@@ -1500,7 +1511,7 @@ function jumpSource(n){
 }
 function switchPanel(p,btn){
   document.body.classList.remove('search-view');
-  if(p!=='series')document.getElementById('series-episodes').style.display='none';
+  parkDrawers();
   document.querySelectorAll('#bigtabs button').forEach(b=>b.classList.remove('on'));
   if(btn)btn.classList.add('on');
   document.getElementById('panel-anime').style.display=p==='anime'?'block':'none';
@@ -1585,7 +1596,13 @@ async function expandWeb(url,title,cardEl){
     EP=Object.keys(eps).map(Number).sort((a,b)=>a-b).map(n=>({ep:n,url:eps[n]}));
     ASC=true;renderWEps();
     document.getElementById('wdcount').textContent=EP.length?('พบ '+EP.length+' ตอน — กดเพื่อดูแบบคลีน'):'หน้านี้ไม่มีลิสต์ตอน กด “ดูเลย” เพื่อเปิดตอนนี้';
-  }catch(e){document.getElementById('wdcount').textContent='อ่านหน้าเว็บไม่ได้ กด “ดูเลย” เพื่อลองเปิดตรง';}
+    const first=document.querySelector('#wdeps button')||d.querySelector('button[onclick="resolve()"]');
+    if(first){first.focus();first.scrollIntoView({block:'nearest',inline:'nearest'});}
+  }catch(e){
+    document.getElementById('wdcount').textContent='อ่านหน้าเว็บไม่ได้ กด “ดูเลย” เพื่อลองเปิดตรง';
+    const first=d.querySelector('button[onclick="resolve()"]');
+    if(first){first.focus();first.scrollIntoView({block:'nearest',inline:'nearest'});}
+  }
   setNow(title,-1);
 }
 function renderWEps(){
